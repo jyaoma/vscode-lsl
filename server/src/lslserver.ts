@@ -32,6 +32,8 @@ import {
 import fs from 'fs';
 import { parse } from 'yaml';
 import type {
+  LSLConstant,
+  LSLDefinitionList,
   LSLDefinitionYaml,
   LSLFunction,
   LSLFunctionCall,
@@ -54,24 +56,41 @@ import primParamsStateMachine, { getPrimParamSignature } from './primParamsState
 import { initParser, parseLSL } from './parser-wrapper';
 
 const lslDefinitionYaml: LSLDefinitionYaml = parse(fs.readFileSync(`${__dirname}/../../lsl_definitions.yaml`, { encoding: 'utf8' }));
+const osslDefinitionYaml: LSLDefinitionYaml = fs.existsSync(`${__dirname}/../../ossl_definitions.yaml`)
+  ? parse(fs.readFileSync(`${__dirname}/../../ossl_definitions.yaml`, { encoding: 'utf8' }))
+  : lslDefinitionYaml;
 
-const allFunctions = lslDefinitionYaml.functions;
-const allConstants = lslDefinitionYaml.constants;
-const allEvents = lslDefinitionYaml.events;
+export function isOsslDocument(uri?: string): boolean {
+  if (!uri) return false;
+  return uri.toLowerCase().endsWith('.ossl');
+}
 
-// Build a set of all built-in LSL identifiers (functions, constants, events,
-// types, and control keywords) from the definitions YAML. Tailslide may be
-// outdated and report these as undeclared (E10006), so we suppress that error
-// for any identifier that is a known built-in.
-const builtinIdentifiers = new Set<string>([
-  ...Object.keys(allFunctions),
-  ...Object.keys(allConstants),
-  ...Object.keys(allEvents),
+export function getDefinitionsForUri(uri?: string): LSLDefinitionYaml {
+  return isOsslDocument(uri) ? osslDefinitionYaml : lslDefinitionYaml;
+}
+
+// Build sets of built-in identifiers for both LSL and OSSL
+const lslBuiltinIdentifiers = new Set<string>([
+  ...Object.keys(lslDefinitionYaml.functions),
+  ...Object.keys(lslDefinitionYaml.constants),
+  ...Object.keys(lslDefinitionYaml.events),
   ...Object.keys(lslDefinitionYaml.types),
   ...Object.keys(lslDefinitionYaml.controls),
-  // Additional LSL language keywords/literals not documented in the definitions YAML
   'switch', 'case', 'break', 'continue', 'TRUE', 'FALSE',
 ]);
+
+const osslBuiltinIdentifiers = new Set<string>([
+  ...Object.keys(osslDefinitionYaml.functions),
+  ...Object.keys(osslDefinitionYaml.constants),
+  ...Object.keys(osslDefinitionYaml.events),
+  ...Object.keys(osslDefinitionYaml.types),
+  ...Object.keys(osslDefinitionYaml.controls),
+  'switch', 'case', 'break', 'continue', 'TRUE', 'FALSE',
+]);
+
+export function getBuiltinIdentifiersForUri(uri?: string): Set<string> {
+  return isOsslDocument(uri) ? osslBuiltinIdentifiers : lslBuiltinIdentifiers;
+}
 
 // Create a connection for the server, using Node's IPC as a transport.
 // Also include all preview / proposed LSP features.
@@ -107,7 +126,8 @@ const findFunctionName = (
   const bracketMatch: string[] = [];
 
   const userFuncs = allUserFunctions[_textDocumentPosition.textDocument.uri] || {};
-  const validFuncNames = [...allFunctionNames, ...Object.keys(userFuncs)];
+  const docDefs = getDefinitionsForUri(_textDocumentPosition.textDocument.uri);
+  const validFuncNames = [...Object.keys(docDefs.functions), ...Object.keys(userFuncs)];
 
   while (
     !(validFuncNames.includes(funcName) && parenFound) &&
@@ -584,13 +604,13 @@ initParser().catch((err) => {
   connection.console.error(`Failed to initialize parser: ${err}`);
 });
 
-const getConstantCompletionItems = (array: string[]): CompletionItem[] =>
+const getConstantCompletionItems = (array: string[], constantsMap: LSLDefinitionList<LSLConstant>): CompletionItem[] =>
   array.map<CompletionItem>((name) => ({
     label: name,
     kind: CompletionItemKind.Constant,
     data: name,
-    detail: `${allConstants[name].type} ${name} = ${allConstants[name].value}`,
-    documentation: allConstants[name].tooltip ?? undefined,
+    detail: constantsMap[name] ? `${constantsMap[name].type} ${name} = ${constantsMap[name].value}` : name,
+    documentation: constantsMap[name]?.tooltip ?? undefined,
     sortText: `**${name}`,
   }));
 
@@ -634,16 +654,17 @@ connection.onCompletion(
         const functionNameInfo = findFunctionName(params);
         if (!functionNameInfo) return [];
         const { funcName, parenFound, numberOfCommas } = functionNameInfo;
+        const docDefs = getDefinitionsForUri(params.textDocument.uri);
         const isUserFunc = allUserFunctions[params.textDocument.uri]?.[funcName];
         if (
-          (!allFunctionNames.includes(funcName) && !isUserFunc) ||
+          (!docDefs.functions[funcName] && !isUserFunc) ||
           !parenFound ||
           !funcName ||
           ['if', 'for', 'while'].includes(funcName)
         )
           return [];
 
-        const currentFunction = allFunctions[funcName] || allUserFunctions[params.textDocument.uri][funcName];
+        const currentFunction = docDefs.functions[funcName] || allUserFunctions[params.textDocument.uri][funcName];
         const { arguments: args } = currentFunction;
         const currentParam = Object.values(args[numberOfCommas] || {})[0];
         if (!currentParam) return [];
@@ -667,6 +688,11 @@ connection.onCompletion(
         else if (tooltip.includes('VEHICLE_') && type === 'vector') subtype = 'vehicle_vector';
         else if (tooltip.includes('VEHICLE_') && type === 'rotation') subtype = 'vehicle_rotation';
         else if (funcName === 'llSetTextureAnim' && numberOfCommas === 0) subtype = 'texture_anim';
+        else if (['osNpcCreate', 'osNpcMoveToTarget', 'osNpcSit'].includes(funcName) && name === 'options') subtype = 'os_npc_options';
+        else if (funcName === 'osNpcLookAt' && name === 'type') subtype = 'os_npc_lookat';
+        else if (funcName === 'osTeleportObject' && name === 'flags') subtype = 'os_tp_obj_flags';
+        else if (funcName === 'osLocalTeleportAgent' && name === 'flags') subtype = 'os_local_tp_flags';
+        else if (funcName === 'osMessageAttachments' && name === 'flags') subtype = 'os_attach_flags';
         const smartCompletionItems: CompletionItem[] = [];
         switch (subtype) {
           case 'attach_point':
@@ -691,17 +717,17 @@ connection.onCompletion(
                 'ATTACH_FACE_ALT_A',
                 'ATTACH_FACE_ALT_B',
                 'ATTACH_FACE_TEETH',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'boolean':
             smartCompletionItems.push(
-              ...getConstantCompletionItems(['TRUE', 'FALSE'])
+              ...getConstantCompletionItems(['TRUE', 'FALSE'], docDefs.constants)
             );
             break;
           case 'chat':
             smartCompletionItems.push(
-              ...getConstantCompletionItems(['DEBUG_CHANNEL', 'PUBLIC_CHANNEL'])
+              ...getConstantCompletionItems(['DEBUG_CHANNEL', 'PUBLIC_CHANNEL'], docDefs.constants)
             );
             break;
           case 'click_action':
@@ -716,12 +742,12 @@ connection.onCompletion(
                 'CLICK_ACTION_SIT',
                 'CLICK_ACTION_TOUCH',
                 'CLICK_ACTION_ZOOM',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'face':
             smartCompletionItems.push(
-              ...getConstantCompletionItems(['ALL_SIDES'])
+              ...getConstantCompletionItems(['ALL_SIDES'], docDefs.constants)
             );
             break;
           case 'link':
@@ -732,7 +758,7 @@ connection.onCompletion(
                 'LINK_ROOT',
                 'LINK_SET',
                 'LINK_THIS',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'mask':
@@ -743,7 +769,7 @@ connection.onCompletion(
                 'MASK_GROUP',
                 'MASK_NEXT',
                 'MASK_OWNER',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'pass':
@@ -752,7 +778,7 @@ connection.onCompletion(
                 'PASS_ALWAYS',
                 'PASS_IF_NOT_HANDLED',
                 'PASS_NEVER',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'perm':
@@ -763,7 +789,7 @@ connection.onCompletion(
                 'PERM_MODIFY',
                 'PERM_MOVE',
                 'PERM_TRANSFER',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'permission':
@@ -780,7 +806,7 @@ connection.onCompletion(
                 'PERMISSION_TELEPORT',
                 'PERMISSION_TRACK_CAMERA',
                 'PERMISSION_TRIGGER_ANIMATION',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'status':
@@ -805,7 +831,7 @@ connection.onCompletion(
                 'STATUS_SANDBOX',
                 'STATUS_TYPE_MISMATCH',
                 'STATUS_WHITELIST_FAILED',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'texture_anim':
@@ -818,7 +844,7 @@ connection.onCompletion(
                 'SMOOTH',
                 'ROTATE',
                 'SCALE',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'vehicle_flag':
@@ -834,7 +860,9 @@ connection.onCompletion(
                 'VEHICLE_FLAG_MOUSELOOK_BANK',
                 'VEHICLE_FLAG_MOUSELOOK_STEER',
                 'VEHICLE_FLAG_NO_DEFLECTION_UP',
-              ])
+                'VEHICLE_FLAG_LOCK_HOVER_HEIGHT',
+                'VEHICLE_FLAG_LOCK_ROTATION',
+              ], docDefs.constants)
             );
             break;
           case 'vehicle_float':
@@ -858,12 +886,12 @@ connection.onCompletion(
                 'VEHICLE_LINEAR_MOTOR_TIMESCALE',
                 'VEHICLE_VERTICAL_ATTRACTION_EFFICIENCY',
                 'VEHICLE_VERTICAL_ATTRACTION_TIMESCALE',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'vehicle_rotation':
             smartCompletionItems.push(
-              ...getConstantCompletionItems(['VEHICLE_REFERENCE_FRAME'])
+              ...getConstantCompletionItems(['VEHICLE_REFERENCE_FRAME'], docDefs.constants)
             );
             break;
           case 'vehicle_type':
@@ -875,7 +903,7 @@ connection.onCompletion(
                 'VEHICLE_TYPE_CAR',
                 'VEHICLE_TYPE_NONE',
                 'VEHICLE_TYPE_SLED',
-              ])
+              ], docDefs.constants)
             );
             break;
           case 'vehicle_vector':
@@ -886,7 +914,71 @@ connection.onCompletion(
                 'VEHICLE_LINEAR_FRICTION_TIMESCALE',
                 'VEHICLE_LINEAR_MOTOR_DIRECTION',
                 'VEHICLE_LINEAR_MOTOR_OFFSET',
-              ])
+              ], docDefs.constants)
+            );
+            break;
+          case 'os_npc_options':
+            smartCompletionItems.push(
+              ...getConstantCompletionItems([
+                'OS_NPC_CREATOR_OWNED',
+                'OS_NPC_NOT_OWNED',
+                'OS_NPC_FLY',
+                'OS_NPC_NO_FLY',
+                'OS_NPC_RUNNING',
+                'OS_NPC_LAND_AT_TARGET',
+                'OS_NPC_SENSE_AS_AGENT',
+                'OS_NPC_OBJECT_GROUP',
+                'OS_NPC_SIT_NOW',
+              ], docDefs.constants)
+            );
+            break;
+          case 'os_npc_lookat':
+            smartCompletionItems.push(
+              ...getConstantCompletionItems([
+                'NPCLOOKAT_NONE',
+                'NPCLOOKAT_IDLE',
+                'NPCLOOKAT_LISTEN',
+                'NPCLOOKAT_FREELOOK',
+                'NPCLOOKAT_RESPOND',
+                'NPCLOOKAT_HOVER',
+                'NPCLOOKAT_CONVERSATION',
+                'NPCLOOKAT_SELECT',
+                'NPCLOOKAT_FOCUS',
+                'NPCLOOKAT_MOUSELOOK',
+                'NPCLOOKAT_CLEAR',
+              ], docDefs.constants)
+            );
+            break;
+          case 'os_tp_obj_flags':
+            smartCompletionItems.push(
+              ...getConstantCompletionItems([
+                'OSTPOBJ_NONE',
+                'OSTPOBJ_STOPATTARGET',
+                'OSTPOBJ_STOPONFAIL',
+                'OSTPOBJ_SETROT',
+              ], docDefs.constants)
+            );
+            break;
+          case 'os_local_tp_flags':
+            smartCompletionItems.push(
+              ...getConstantCompletionItems([
+                'OS_LTPAG_NONE',
+                'OS_LTPAG_USEVEL',
+                'OS_LTPAG_USELOOKAT',
+                'OS_LTPAG_ALGNLV',
+                'OS_LTPAG_FORCEFLY',
+                'OS_LTPAG_FORCENOFLY',
+              ], docDefs.constants)
+            );
+            break;
+          case 'os_attach_flags':
+            smartCompletionItems.push(
+              ...getConstantCompletionItems([
+                'OS_ATTACH_MSG_ALL',
+                'OS_ATTACH_MSG_INVERT_POINTS',
+                'OS_ATTACH_MSG_OBJECT_CREATOR',
+                'OS_ATTACH_MSG_SCRIPT_CREATOR',
+              ], docDefs.constants)
             );
             break;
           default:
@@ -931,12 +1023,12 @@ connection.onCompletion(
         );
 
         smartCompletionItems.push(
-          ...Object.keys(allConstants)
+          ...Object.keys(docDefs.constants)
             .filter(
               (name) =>
-                (allConstants[name].type === type ||
+                (docDefs.constants[name].type === type ||
                   (['rotation', 'quaternion'].includes(
-                    allConstants[name].type
+                    docDefs.constants[name].type
                   ) &&
                     ['rotation', 'quaternion'].includes(type))) &&
                 !smartCompletionItems.find(
@@ -947,8 +1039,8 @@ connection.onCompletion(
               label: name,
               kind: CompletionItemKind.Constant,
               data: name,
-              detail: `${allConstants[name].type} ${name} = ${allConstants[name].value}`,
-              documentation: allConstants[name].tooltip ?? undefined,
+              detail: `${docDefs.constants[name].type} ${name} = ${docDefs.constants[name].value}`,
+              documentation: docDefs.constants[name].tooltip ?? undefined,
             }))
         );
         return smartCompletionItems;
@@ -970,9 +1062,10 @@ connection.onCompletion(
           );
         }
 
-        const functions = Object.keys(allFunctions).map<CompletionItem>(
+        const docDefs = getDefinitionsForUri(params.textDocument.uri);
+        const functions = Object.keys(docDefs.functions).map<CompletionItem>(
           (name) => {
-            const func = allFunctions[name];
+            const func = docDefs.functions[name];
             const tags: CompletionItemTag[] = [];
             if (func.deprecated) {
               tags.push(CompletionItemTag.Deprecated);
@@ -1023,13 +1116,13 @@ connection.onCompletion(
             };
           }
         );
-        const constants = Object.keys(allConstants).map<CompletionItem>(
+        const constants = Object.keys(docDefs.constants).map<CompletionItem>(
           (name) => ({
             label: name,
             kind: CompletionItemKind.Constant,
             data: name,
-            detail: `${allConstants[name].type} ${name} = ${allConstants[name].value}`,
-            documentation: allConstants[name].tooltip ?? undefined,
+            detail: `${docDefs.constants[name].type} ${name} = ${docDefs.constants[name].value}`,
+            documentation: docDefs.constants[name].tooltip ?? undefined,
           })
         );
 
@@ -1105,7 +1198,8 @@ connection.onHover((params: TextDocumentPositionParams): Hover => {
     };
   }
 
-  const lslConstant = allConstants[word];
+  const docDefs = getDefinitionsForUri(params.textDocument.uri);
+  const lslConstant = docDefs.constants[word];
   if (lslConstant) {
     let constValue = lslConstant.value;
     if (
@@ -1123,7 +1217,11 @@ connection.onHover((params: TextDocumentPositionParams): Hover => {
     if (lslConstant.tooltip) {
       hoverContent.push(...lslConstant.tooltip.split('\n'));
     }
-    hoverContent.push(`@see - https://wiki.secondlife.com/wiki/${word}`);
+    if (word.startsWith('os') || (lslConstant['member-of'] && lslConstant['member-of'].includes('OpenSim'))) {
+      hoverContent.push(`@see - http://opensimulator.org/wiki/${word}`);
+    } else {
+      hoverContent.push(`@see - https://wiki.secondlife.com/wiki/${word}`);
+    }
     return { contents: hoverContent };
   }
 
@@ -1135,7 +1233,7 @@ connection.onHover((params: TextDocumentPositionParams): Hover => {
       getIncludePaths(params.textDocument.uri)
     );
 
-  const lslFunction = allFunctions[word] || (allUserFunctions[params.textDocument.uri] && allUserFunctions[params.textDocument.uri][word]);
+  const lslFunction = docDefs.functions[word] || (allUserFunctions[params.textDocument.uri] && allUserFunctions[params.textDocument.uri][word]);
   if (lslFunction) {
     const hoverContent = [];
     if (lslFunction['god-mode']) {
@@ -1192,15 +1290,19 @@ connection.onHover((params: TextDocumentPositionParams): Hover => {
         );
       }
     });
-    if (allFunctions[word]) {
+    if (docDefs.functions[word]) {
       hoverContent.push('---');
       hoverContent.push(`Energy: ${lslFunction.energy.toFixed(1)} - Forced delay: ${lslFunction.sleep.toFixed(1)}s`);
-      hoverContent.push(`_@see_ - https://wiki.secondlife.com/wiki/${word}`);
+      if (word.startsWith('os')) {
+        hoverContent.push(`_@see_ - http://opensimulator.org/wiki/${word}`);
+      } else {
+        hoverContent.push(`_@see_ - https://wiki.secondlife.com/wiki/${word}`);
+      }
     }
     return { contents: hoverContent };
   }
 
-  const lslEvent = allEvents[word];
+  const lslEvent = docDefs.events[word];
   if (lslEvent) {
     const hoverContent = [
       `\`\`\`lsl\n${word}(${lslEvent.arguments
@@ -1285,7 +1387,6 @@ connection.onHover((params: TextDocumentPositionParams): Hover => {
 //   return item;
 // });
 
-const allFunctionNames = Object.keys(allFunctions);
 connection.onSignatureHelp(
   (_textDocumentPosition: TextDocumentPositionParams): SignatureHelp => {
     // Check if cursor is inside a PRIM_* rules list first
@@ -1320,11 +1421,12 @@ connection.onSignatureHelp(
     if (!funcName || ['if', 'for', 'while'].includes(funcName))
       return { signatures: [], activeSignature: 0 };
 
+    const docDefs = getDefinitionsForUri(_textDocumentPosition.textDocument.uri);
     const isUserFunc = allUserFunctions[_textDocumentPosition.textDocument.uri]?.[funcName];
-    if ((!allFunctionNames.includes(funcName) && !isUserFunc) || !parenFound)
+    if ((!docDefs.functions[funcName] && !isUserFunc) || !parenFound)
       return { signatures: [], activeSignature: 0 };
 
-    const functionDef = allFunctions[funcName] || allUserFunctions[_textDocumentPosition.textDocument.uri][funcName];
+    const functionDef = docDefs.functions[funcName] || allUserFunctions[_textDocumentPosition.textDocument.uri][funcName];
     const { arguments: args, tooltip } = functionDef;
 
     let documentation: string | undefined = '';
@@ -2162,9 +2264,10 @@ connection.languages.inlayHint.on((params) => {
     const commentedOutSections = getCommentedOutSections(documentText);
     const functionCalls: LSLFunctionCall[] =
       scanDocumentForFunctionCalls(documentText);
+    const docDefs = getDefinitionsForUri(params.textDocument.uri);
     functionCalls.forEach((funcCall) => {
       const isUserFunc = userFuncs[funcCall.functionName];
-      if (!allFunctions[funcCall.functionName] && !isUserFunc) return;
+      if (!docDefs.functions[funcCall.functionName] && !isUserFunc) return;
       const funcCommaLocations = findFunctionCommaLocations(
         {
           textDocument: params.textDocument,
@@ -2176,7 +2279,7 @@ connection.languages.inlayHint.on((params) => {
         document,
         commentedOutSections
       );
-      const funcDef = allFunctions[funcCall.functionName] || isUserFunc;
+      const funcDef = docDefs.functions[funcCall.functionName] || isUserFunc;
       funcDef?.arguments.forEach(
         (param, index) => {
           if (index >= funcCommaLocations.length) return;
@@ -2436,11 +2539,12 @@ const findUndeclaredVariableUsages = (documentText: string, documentUri?: string
   const userFuncs = scanDocumentForUserFunctions(documentText, documentUri, undefined, includePaths);
 
   // Collect all known valid names (functions, events, constants, keywords)
+  const docDefs = getDefinitionsForUri(documentUri);
   const knownNames = new Set<string>();
   Object.keys(userFuncs).forEach(name => knownNames.add(name));
-  Object.keys(allFunctions).forEach(name => knownNames.add(name));
-  Object.keys(allEvents).forEach(name => knownNames.add(name));
-  Object.keys(allConstants).forEach(name => knownNames.add(name));
+  Object.keys(docDefs.functions).forEach(name => knownNames.add(name));
+  Object.keys(docDefs.events).forEach(name => knownNames.add(name));
+  Object.keys(docDefs.constants).forEach(name => knownNames.add(name));
   const keywords = [
     'default', 'state', 'if', 'else', 'for', 'while', 'do', 'switch', 'case',
     'integer', 'float', 'string', 'key', 'list', 'vector', 'rotation', 'quaternion',
@@ -2724,7 +2828,7 @@ connection.languages.diagnostics.on(async (params) => {
   const includePaths = settings.includePaths ?? [];
 
   // Get errors from Tailslide parser
-  const tailslideDiagnostics = await parseLSL(document.getText(), document.uri, builtinIdentifiers);
+  const tailslideDiagnostics = await parseLSL(document.getText(), document.uri, getBuiltinIdentifiersForUri(document.uri));
   
   // Check for undeclared variables
   const undeclaredDiagnostics = findUndeclaredVariableUsages(document.getText(), document.uri, includePaths);
