@@ -128,6 +128,76 @@ function escapeRegExp(s: string): string {
 }
 
 /**
+ * Returns the set of global variable names declared in a document (i.e. outside
+ * of any function or event handler).
+ */
+function findGlobalVariableNames(text: string, documentUri?: string): Set<string> {
+    const names = new Set<string>();
+    if (!documentUri) return names;
+
+    const variables = scanDocumentForVariables(text, documentUri);
+    Object.values(variables).forEach((v) => {
+        if (v.isGlobal && !v.isPreprocessor) {
+            names.add(v.name);
+        }
+    });
+    return names;
+}
+
+/** Matches a leading `if` / `while` condition, returning the text inside the parens. */
+function extractConditionAt(lines: string[], line: number, character: number): string | null {
+    const text = lines[line];
+    if (text === undefined) return null;
+
+    // Find the `(` that opens the condition, searching backwards from the
+    // reported position (Tailslide anchors these diagnostics at the condition,
+    // not at the keyword).
+    let open = -1;
+    for (let i = Math.min(character, text.length - 1); i >= 0; i--) {
+        if (text[i] === '(') { open = i; break; }
+        if (text[i] === ';') return null;
+    }
+    if (open === -1) return null;
+
+    let depth = 0;
+    for (let i = open; i < text.length; i++) {
+        if (text[i] === '(') depth++;
+        else if (text[i] === ')') {
+            depth--;
+            if (depth === 0) return text.substring(open + 1, i);
+        }
+    }
+    return null;
+}
+
+/**
+ * Returns true if the condition reported at the given position references any of
+ * the given global variable names.
+ *
+ * Tailslide's flow analysis only considers assignments within the current
+ * function, so a global that is written from an event handler (or from a
+ * different user function) is still treated as holding its initializer value.
+ * That makes `if (someGlobal)` look statically decidable, producing
+ * false-positive E20012/E20013 "condition is always true/false" diagnostics.
+ */
+function conditionUsesGlobalVariable(
+    lines: string[],
+    line: number,
+    character: number,
+    globalVariableNames: Set<string>
+): boolean {
+    if (globalVariableNames.size === 0) return false;
+
+    const condition = extractConditionAt(lines, line, character);
+    if (condition === null || condition.trim() === '') return false;
+
+    for (const name of globalVariableNames) {
+        if (new RegExp(`\\b${escapeRegExp(name)}\\b`).test(condition)) return true;
+    }
+    return false;
+}
+
+/**
  * Returns a set of 0-based line numbers that fall inside switch/case blocks.
  *
  * Tailslide's LSL grammar does not fully support the standard LSL switch/case
@@ -241,6 +311,9 @@ export async function parseLSL(text: string, documentUri?: string, builtinIdenti
     // Identify switch/case blocks where Tailslide's limited grammar produces
     // false-positive E10020 errors (it doesn't fully understand LSL switch syntax).
     const switchCaseLines = findSwitchCaseLines(text);
+    // Global variable names, whose `if` tests Tailslide may report
+    // false-positive E20013 errors for.
+    const globalVariableNames = findGlobalVariableNames(text, documentUri);
 
     try {
         // Strip preprocessor directive lines before parsing — Tailslide does not understand
@@ -321,6 +394,15 @@ export async function parseLSL(text: string, documentUri?: string, builtinIdenti
             )) {
                 continue;
             }
+        }
+        if (
+            ['E20012', 'E20013'].includes(error.code) &&
+            conditionUsesGlobalVariable(lines, error.startLine, error.startCharacter, globalVariableNames)
+        ) {
+            // Tailslide's flow analysis doesn't account for globals being assigned
+            // inside event handlers or other user functions, so conditions that
+            // reference a global look statically decidable. Drop the diagnostic.
+            continue;
         }
         if (['E20007', 'E20013'].includes(error.code)) {
             diagnostics.push({
