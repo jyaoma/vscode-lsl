@@ -404,7 +404,7 @@ export async function parseLSL(text: string, documentUri?: string, builtinIdenti
             // reference a global look statically decidable. Drop the diagnostic.
             continue;
         }
-        if (['E20007', 'E20013'].includes(error.code)) {
+        if (['E20007', 'E20012', 'E20013'].includes(error.code)) {
             diagnostics.push({
                 severity: DiagnosticSeverity.Warning,
                 range: {

@@ -160,6 +160,11 @@ default
         regionLog=[];
         // start the timer
         llSetTimerEvent(checkTime);
+
+        integer oof = TRUE;
+        if (oof) {
+            llSay(0, "oof");
+        }
     }
     on_rez(integer start)
     {
