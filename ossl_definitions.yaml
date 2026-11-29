@@ -7654,115 +7654,115 @@ constants:
   AGENT_MALE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant AGENT_MALE
+    tooltip: ""
     type: integer
     value: "0x40000000"
   AGENT_LIST_EXCLUDENPC:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant AGENT_LIST_EXCLUDENPC
+    tooltip: ""
     type: integer
     value: "0x4000000"
   VEHICLE_RANGE_BLOCK:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant VEHICLE_RANGE_BLOCK
+    tooltip: ""
     type: integer
     value: 45
   VEHICLE_ROLL_FRAME:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant VEHICLE_ROLL_FRAME
+    tooltip: ""
     type: integer
     value: 46
   VEHICLE_FLAG_NO_X:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant VEHICLE_FLAG_NO_X
+    tooltip: ""
     type: integer
     value: "0x400"
   VEHICLE_FLAG_NO_Y:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant VEHICLE_FLAG_NO_Y
+    tooltip: ""
     type: integer
     value: "0x800"
   VEHICLE_FLAG_NO_Z:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant VEHICLE_FLAG_NO_Z
+    tooltip: ""
     type: integer
     value: "0x1000"
   VEHICLE_FLAG_NO_DEFLECTION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant VEHICLE_FLAG_NO_DEFLECTION
+    tooltip: ""
     type: integer
     value: "0x4008"
   VEHICLE_FLAG_LOCK_HOVER_HEIGHT:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant VEHICLE_FLAG_LOCK_HOVER_HEIGHT
+    tooltip: ""
     type: integer
     value: "0x2000"
   VEHICLE_FLAG_LOCK_ROTATION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant VEHICLE_FLAG_LOCK_ROTATION
+    tooltip: ""
     type: integer
     value: "0x8010"
   CAMERA_FOCUS_OFFSET_X:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_FOCUS_OFFSET_X
+    tooltip: ""
     type: integer
     value: 2
   CAMERA_FOCUS_OFFSET_Y:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_FOCUS_OFFSET_Y
+    tooltip: ""
     type: integer
     value: 3
   CAMERA_FOCUS_OFFSET_Z:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_FOCUS_OFFSET_Z
+    tooltip: ""
     type: integer
     value: 4
   CAMERA_POSITION_X:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_POSITION_X
+    tooltip: ""
     type: integer
     value: 14
   CAMERA_POSITION_Y:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_POSITION_Y
+    tooltip: ""
     type: integer
     value: 15
   CAMERA_POSITION_Z:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_POSITION_Z
+    tooltip: ""
     type: integer
     value: 16
   CAMERA_FOCUS_X:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_FOCUS_X
+    tooltip: ""
     type: integer
     value: 18
   CAMERA_FOCUS_Y:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_FOCUS_Y
+    tooltip: ""
     type: integer
     value: 19
   CAMERA_FOCUS_Z:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CAMERA_FOCUS_Z
+    tooltip: ""
     type: integer
     value: 20
   DATA_SIM_RELEASE:
@@ -7781,19 +7781,19 @@ constants:
   CHANGED_ANIMATION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CHANGED_ANIMATION
+    tooltip: ""
     type: integer
     value: "0x4000"
   CHANGED_POSITION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant CHANGED_POSITION
+    tooltip: ""
     type: integer
     value: "0x8000"
   PRIM_PHYSICS_MATERIAL:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant PRIM_PHYSICS_MATERIAL
+    tooltip: ""
     type: integer
     value: 31
   LIST_STAT_HARMONIC_MEAN:
@@ -7806,25 +7806,25 @@ constants:
   PARCEL_DETAILS_CLAIMDATE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant PARCEL_DETAILS_CLAIMDATE
+    tooltip: ""
     type: integer
     value: 10
   PARCEL_DETAILS_ANY_AVATAR_SOUNDS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant PARCEL_DETAILS_ANY_AVATAR_SOUNDS
+    tooltip: ""
     type: integer
     value: 7
   PARCEL_DETAILS_GROUP_SOUNDS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant PARCEL_DETAILS_GROUP_SOUNDS
+    tooltip: ""
     type: integer
     value: 8
   PARCEL_DETAILS_DWELL:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant PARCEL_DETAILS_DWELL
+    tooltip: ""
     type: integer
     value: 64
   LSL_STATUS_OK:
@@ -7878,175 +7878,175 @@ constants:
   RC_REJECT_HOST:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant RC_REJECT_HOST
+    tooltip: ""
     type: integer
     value: "0x20000000"
   RC_REJECT_HOSTGROUP:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant RC_REJECT_HOSTGROUP
+    tooltip: ""
     type: integer
     value: "0x40000000"
   NPC:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPC
+    tooltip: ""
     type: integer
     value: "0x20"
   STATS_ACTIVE_PRIMS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_ACTIVE_PRIMS
+    tooltip: ""
     type: integer
     value: 7
   STATS_ACTIVE_SCRIPTS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_ACTIVE_SCRIPTS
+    tooltip: ""
     type: integer
     value: 19
   STATS_AGENT_MS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_AGENT_MS
+    tooltip: ""
     type: integer
     value: 16
   STATS_AGENT_UPDATES:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_AGENT_UPDATES
+    tooltip: ""
     type: integer
     value: 3
   STATS_CHILD_AGENTS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_CHILD_AGENTS
+    tooltip: ""
     type: integer
     value: 5
   STATS_FRAME_MS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_FRAME_MS
+    tooltip: ""
     type: integer
     value: 8
   STATS_IMAGE_MS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_IMAGE_MS
+    tooltip: ""
     type: integer
     value: 11
   STATS_IN_PACKETS_PER_SECOND:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_IN_PACKETS_PER_SECOND
+    tooltip: ""
     type: integer
     value: 13
   STATS_NET_MS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_NET_MS
+    tooltip: ""
     type: integer
     value: 9
   STATS_OTHER_MS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_OTHER_MS
+    tooltip: ""
     type: integer
     value: 12
   STATS_OUT_PACKETS_PER_SECOND:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_OUT_PACKETS_PER_SECOND
+    tooltip: ""
     type: integer
     value: 14
   STATS_PENDING_DOWNLOADS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_PENDING_DOWNLOADS
+    tooltip: ""
     type: integer
     value: 17
   STATS_PENDING_UPLOADS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_PENDING_UPLOADS
+    tooltip: ""
     type: integer
     value: 18
   STATS_PHYSICS_FPS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_PHYSICS_FPS
+    tooltip: ""
     type: integer
     value: 2
   STATS_PHYSICS_MS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_PHYSICS_MS
+    tooltip: ""
     type: integer
     value: 10
   STATS_ROOT_AGENTS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_ROOT_AGENTS
+    tooltip: ""
     type: integer
     value: 4
   STATS_SCRIPT_LPS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_SCRIPT_LPS
+    tooltip: ""
     type: integer
     value: 38
   STATS_SIM_FPS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_SIM_FPS
+    tooltip: ""
     type: integer
     value: 1
   STATS_TIME_DILATION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_TIME_DILATION
+    tooltip: ""
     type: integer
     value: 0
   STATS_TOTAL_PRIMS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_TOTAL_PRIMS
+    tooltip: ""
     type: integer
     value: 6
   STATS_UNACKED_BYTES:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_UNACKED_BYTES
+    tooltip: ""
     type: integer
     value: 15
   STATS_SIM_SLEEP:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_SIM_SLEEP
+    tooltip: ""
     type: integer
     value: 20
   STATS_SCRIPT_EPS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_SCRIPT_EPS
+    tooltip: ""
     type: integer
     value: 28
   STATS_SCRIPT_TIME:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_SCRIPT_TIME
+    tooltip: ""
     type: integer
     value: 37
   STATS_SCRIPT_NPCS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant STATS_SCRIPT_NPCS
+    tooltip: ""
     type: integer
     value: 47
   OS_APIVERSION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_APIVERSION
+    tooltip: ""
     type: integer
     value: 20
   OS_ATTACH_MSG_ALL:
@@ -8093,403 +8093,403 @@ constants:
   OS_NPC_CREATOR_OWNED:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_CREATOR_OWNED
+    tooltip: ""
     type: integer
     value: "0x1"
   OS_NPC_FLY:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_FLY
+    tooltip: ""
     type: integer
     value: 0
   OS_NPC_LAND_AT_TARGET:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_LAND_AT_TARGET
+    tooltip: ""
     type: integer
     value: 2
   OS_NPC_NOT_OWNED:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_NOT_OWNED
+    tooltip: ""
     type: integer
     value: "0x2"
   OS_NPC_NO_FLY:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_NO_FLY
+    tooltip: ""
     type: integer
     value: 1
   OS_NPC_RUNNING:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_RUNNING
+    tooltip: ""
     type: integer
     value: 4
   OS_NPC_SENSE_AS_AGENT:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_SENSE_AS_AGENT
+    tooltip: ""
     type: integer
     value: "0x4"
   OS_NPC_OBJECT_GROUP:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_OBJECT_GROUP
+    tooltip: ""
     type: integer
     value: "0x8"
   OS_NPC_SIT_NOW:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_NPC_SIT_NOW
+    tooltip: ""
     type: integer
     value: 0
   OSTPOBJ_NONE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OSTPOBJ_NONE
+    tooltip: ""
     type: integer
     value: "0x0"
   OSTPOBJ_STOPATTARGET:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OSTPOBJ_STOPATTARGET
+    tooltip: ""
     type: integer
     value: "0x1"
   OSTPOBJ_STOPONFAIL:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OSTPOBJ_STOPONFAIL
+    tooltip: ""
     type: integer
     value: "0x2"
   OSTPOBJ_SETROT:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OSTPOBJ_SETROT
+    tooltip: ""
     type: integer
     value: "0x4"
   OS_LTPAG_NONE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_LTPAG_NONE
+    tooltip: ""
     type: integer
     value: "0x0"
   OS_LTPAG_USEVEL:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_LTPAG_USEVEL
+    tooltip: ""
     type: integer
     value: "0x1"
   OS_LTPAG_USELOOKAT:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_LTPAG_USELOOKAT
+    tooltip: ""
     type: integer
     value: "0x2"
   OS_LTPAG_ALGNLV:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_LTPAG_ALGNLV
+    tooltip: ""
     type: integer
     value: "0x4"
   OS_LTPAG_FORCEFLY:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_LTPAG_FORCEFLY
+    tooltip: ""
     type: integer
     value: "0x8"
   OS_LTPAG_FORCENOFLY:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant OS_LTPAG_FORCENOFLY
+    tooltip: ""
     type: integer
     value: "0x16"
   WL_WATER_COLOR:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_WATER_COLOR
+    tooltip: ""
     type: integer
     value: 0
   WL_WATER_FOG_DENSITY_EXPONENT:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_WATER_FOG_DENSITY_EXPONENT
+    tooltip: ""
     type: integer
     value: 1
   WL_UNDERWATER_FOG_MODIFIER:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_UNDERWATER_FOG_MODIFIER
+    tooltip: ""
     type: integer
     value: 2
   WL_REFLECTION_WAVELET_SCALE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_REFLECTION_WAVELET_SCALE
+    tooltip: ""
     type: integer
     value: 3
   WL_FRESNEL_SCALE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_FRESNEL_SCALE
+    tooltip: ""
     type: integer
     value: 4
   WL_FRESNEL_OFFSET:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_FRESNEL_OFFSET
+    tooltip: ""
     type: integer
     value: 5
   WL_REFRACT_SCALE_ABOVE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_REFRACT_SCALE_ABOVE
+    tooltip: ""
     type: integer
     value: 6
   WL_REFRACT_SCALE_BELOW:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_REFRACT_SCALE_BELOW
+    tooltip: ""
     type: integer
     value: 7
   WL_BLUR_MULTIPLIER:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_BLUR_MULTIPLIER
+    tooltip: ""
     type: integer
     value: 8
   WL_BIG_WAVE_DIRECTION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_BIG_WAVE_DIRECTION
+    tooltip: ""
     type: integer
     value: 9
   WL_LITTLE_WAVE_DIRECTION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_LITTLE_WAVE_DIRECTION
+    tooltip: ""
     type: integer
     value: 10
   WL_NORMAL_MAP_TEXTURE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_NORMAL_MAP_TEXTURE
+    tooltip: ""
     type: integer
     value: 11
   WL_HORIZON:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_HORIZON
+    tooltip: ""
     type: integer
     value: 12
   WL_HAZE_HORIZON:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_HAZE_HORIZON
+    tooltip: ""
     type: integer
     value: 13
   WL_BLUE_DENSITY:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_BLUE_DENSITY
+    tooltip: ""
     type: integer
     value: 14
   WL_HAZE_DENSITY:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_HAZE_DENSITY
+    tooltip: ""
     type: integer
     value: 15
   WL_DENSITY_MULTIPLIER:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_DENSITY_MULTIPLIER
+    tooltip: ""
     type: integer
     value: 16
   WL_DISTANCE_MULTIPLIER:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_DISTANCE_MULTIPLIER
+    tooltip: ""
     type: integer
     value: 17
   WL_MAX_ALTITUDE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_MAX_ALTITUDE
+    tooltip: ""
     type: integer
     value: 18
   WL_SUN_MOON_COLOR:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_SUN_MOON_COLOR
+    tooltip: ""
     type: integer
     value: 19
   WL_AMBIENT:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_AMBIENT
+    tooltip: ""
     type: integer
     value: 20
   WL_EAST_ANGLE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_EAST_ANGLE
+    tooltip: ""
     type: integer
     value: 21
   WL_SUN_GLOW_FOCUS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_SUN_GLOW_FOCUS
+    tooltip: ""
     type: integer
     value: 22
   WL_SUN_GLOW_SIZE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_SUN_GLOW_SIZE
+    tooltip: ""
     type: integer
     value: 23
   WL_SCENE_GAMMA:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_SCENE_GAMMA
+    tooltip: ""
     type: integer
     value: 24
   WL_STAR_BRIGHTNESS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_STAR_BRIGHTNESS
+    tooltip: ""
     type: integer
     value: 25
   WL_CLOUD_COLOR:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_COLOR
+    tooltip: ""
     type: integer
     value: 26
   WL_CLOUD_XY_DENSITY:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_XY_DENSITY
+    tooltip: ""
     type: integer
     value: 27
   WL_CLOUD_COVERAGE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_COVERAGE
+    tooltip: ""
     type: integer
     value: 28
   WL_CLOUD_SCALE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_SCALE
+    tooltip: ""
     type: integer
     value: 29
   WL_CLOUD_DETAIL_XY_DENSITY:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_DETAIL_XY_DENSITY
+    tooltip: ""
     type: integer
     value: 30
   WL_CLOUD_SCROLL_X:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_SCROLL_X
+    tooltip: ""
     type: integer
     value: 31
   WL_CLOUD_SCROLL_Y:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_SCROLL_Y
+    tooltip: ""
     type: integer
     value: 32
   WL_CLOUD_SCROLL_Y_LOCK:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_SCROLL_Y_LOCK
+    tooltip: ""
     type: integer
     value: 33
   WL_CLOUD_SCROLL_X_LOCK:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_CLOUD_SCROLL_X_LOCK
+    tooltip: ""
     type: integer
     value: 34
   WL_DRAW_CLASSIC_CLOUDS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_DRAW_CLASSIC_CLOUDS
+    tooltip: ""
     type: integer
     value: 35
   WL_SUN_MOON_POSITION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant WL_SUN_MOON_POSITION
+    tooltip: ""
     type: integer
     value: 36
   NPCLOOKAT_NONE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_NONE
+    tooltip: ""
     type: integer
     value: 0
   NPCLOOKAT_IDLE:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_IDLE
+    tooltip: ""
     type: integer
     value: 1
   NPCLOOKAT_LISTEN:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_LISTEN
+    tooltip: ""
     type: integer
     value: 2
   NPCLOOKAT_FREELOOK:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_FREELOOK
+    tooltip: ""
     type: integer
     value: 3
   NPCLOOKAT_RESPOND:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_RESPOND
+    tooltip: ""
     type: integer
     value: 4
   NPCLOOKAT_HOVER:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_HOVER
+    tooltip: ""
     type: integer
     value: 5
   NPCLOOKAT_CONVERSATION:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_CONVERSATION
+    tooltip: ""
     type: integer
     value: 6
   NPCLOOKAT_SELECT:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_SELECT
+    tooltip: ""
     type: integer
     value: 7
   NPCLOOKAT_FOCUS:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_FOCUS
+    tooltip: ""
     type: integer
     value: 8
   NPCLOOKAT_MOUSELOOK:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_MOUSELOOK
+    tooltip: ""
     type: integer
     value: 9
   NPCLOOKAT_CLEAR:
     member-of:
       - OpenSim
-    tooltip: OpenSim constant NPCLOOKAT_CLEAR
+    tooltip: ""
     type: integer
     value: 10
 events:
@@ -18478,40 +18478,40 @@ functions:
   lsGetWindlightScene:
     arguments:
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list lsGetWindlightScene(list rules)`"
+    tooltip: ""
     categories:
       - opensim
   lsSetWindlightScene:
     arguments:
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer lsSetWindlightScene(list rules)`"
+    tooltip: ""
     categories:
       - opensim
   lsSetWindlightSceneTargeted:
     arguments:
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
       - target:
-          tooltip: key target
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer lsSetWindlightSceneTargeted(list rules, key target)`"
+    tooltip: ""
     categories:
       - opensim
   lsClearWindlightScene:
@@ -18520,287 +18520,275 @@ functions:
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void lsClearWindlightScene()`"
+    tooltip: ""
     categories:
       - opensim
   osSetDynamicTextureURL:
     arguments:
       - dynamicID:
-          tooltip: string dynamicID
+          tooltip: ""
           type: string
       - contentType:
-          tooltip: string contentType
+          tooltip: ""
           type: string
       - url:
-          tooltip: string url
+          tooltip: ""
           type: string
       - extraParams:
-          tooltip: string extraParams
+          tooltip: ""
           type: string
       - timer:
-          tooltip: integer timer
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetDynamicTextureURL(string dynamicID, string contentType,
-      string url, string extraParams, integer timer)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osSetDynamicTextureURLBlend:
     arguments:
       - dynamicID:
-          tooltip: string dynamicID
+          tooltip: ""
           type: string
       - contentType:
-          tooltip: string contentType
+          tooltip: ""
           type: string
       - url:
-          tooltip: string url
+          tooltip: ""
           type: string
       - extraParams:
-          tooltip: string extraParams
+          tooltip: ""
           type: string
       - timer:
-          tooltip: integer timer
+          tooltip: ""
           type: integer
       - alpha:
-          tooltip: integer alpha
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetDynamicTextureURLBlend(string dynamicID, string
-      contentType, string url, string extraParams, integer timer, integer
-      alpha)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osSetDynamicTextureURLBlendFace:
     arguments:
       - dynamicID:
-          tooltip: string dynamicID
+          tooltip: ""
           type: string
       - contentType:
-          tooltip: string contentType
+          tooltip: ""
           type: string
       - url:
-          tooltip: string url
+          tooltip: ""
           type: string
       - extraParams:
-          tooltip: string extraParams
+          tooltip: ""
           type: string
       - blend:
-          tooltip: integer blend
+          tooltip: ""
           type: integer
       - disp:
-          tooltip: integer disp
+          tooltip: ""
           type: integer
       - timer:
-          tooltip: integer timer
+          tooltip: ""
           type: integer
       - alpha:
-          tooltip: integer alpha
+          tooltip: ""
           type: integer
       - face:
-          tooltip: integer face
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetDynamicTextureURLBlendFace(string dynamicID, string
-      contentType, string url, string extraParams, integer blend, integer disp,
-      integer timer, integer alpha, integer face)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osSetDynamicTextureData:
     arguments:
       - dynamicID:
-          tooltip: string dynamicID
+          tooltip: ""
           type: string
       - contentType:
-          tooltip: string contentType
+          tooltip: ""
           type: string
       - data:
-          tooltip: string data
+          tooltip: ""
           type: string
       - extraParams:
-          tooltip: string extraParams
+          tooltip: ""
           type: string
       - timer:
-          tooltip: integer timer
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetDynamicTextureData(string dynamicID, string contentType,
-      string data, string extraParams, integer timer)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osSetDynamicTextureDataFace:
     arguments:
       - dynamicID:
-          tooltip: string dynamicID
+          tooltip: ""
           type: string
       - contentType:
-          tooltip: string contentType
+          tooltip: ""
           type: string
       - data:
-          tooltip: string data
+          tooltip: ""
           type: string
       - extraParams:
-          tooltip: string extraParams
+          tooltip: ""
           type: string
       - timer:
-          tooltip: integer timer
+          tooltip: ""
           type: integer
       - face:
-          tooltip: integer face
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetDynamicTextureDataFace(string dynamicID, string
-      contentType, string data, string extraParams, integer timer, integer
-      face)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osSetDynamicTextureDataBlend:
     arguments:
       - dynamicID:
-          tooltip: string dynamicID
+          tooltip: ""
           type: string
       - contentType:
-          tooltip: string contentType
+          tooltip: ""
           type: string
       - data:
-          tooltip: string data
+          tooltip: ""
           type: string
       - extraParams:
-          tooltip: string extraParams
+          tooltip: ""
           type: string
       - timer:
-          tooltip: integer timer
+          tooltip: ""
           type: integer
       - alpha:
-          tooltip: integer alpha
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetDynamicTextureDataBlend(string dynamicID, string
-      contentType, string data, string extraParams, integer timer, integer
-      alpha)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osSetDynamicTextureDataBlendFace:
     arguments:
       - dynamicID:
-          tooltip: string dynamicID
+          tooltip: ""
           type: string
       - contentType:
-          tooltip: string contentType
+          tooltip: ""
           type: string
       - data:
-          tooltip: string data
+          tooltip: ""
           type: string
       - extraParams:
-          tooltip: string extraParams
+          tooltip: ""
           type: string
       - blend:
-          tooltip: integer blend
+          tooltip: ""
           type: integer
       - disp:
-          tooltip: integer disp
+          tooltip: ""
           type: integer
       - timer:
-          tooltip: integer timer
+          tooltip: ""
           type: integer
       - alpha:
-          tooltip: integer alpha
+          tooltip: ""
           type: integer
       - face:
-          tooltip: integer face
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetDynamicTextureDataBlendFace(string dynamicID, string
-      contentType, string data, string extraParams, integer blend, integer disp,
-      integer timer, integer alpha, integer face)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osGetTerrainHeight:
     arguments:
       - x:
-          tooltip: integer x
+          tooltip: ""
           type: integer
       - y:
-          tooltip: integer y
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetTerrainHeight(integer x, integer y)`"
+    tooltip: ""
     categories:
       - opensim
   osTerrainGetHeight:
     arguments:
       - x:
-          tooltip: integer x
+          tooltip: ""
           type: integer
       - y:
-          tooltip: integer y
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osTerrainGetHeight(integer x, integer y)`"
+    tooltip: ""
     categories:
       - opensim
     deprecated: true
   osSetTerrainHeight:
     arguments:
       - x:
-          tooltip: integer x
+          tooltip: ""
           type: integer
       - y:
-          tooltip: integer y
+          tooltip: ""
           type: integer
       - val:
-          tooltip: float val
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osSetTerrainHeight(integer x, integer y, float val)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osTerrainSetHeight:
     arguments:
       - x:
-          tooltip: integer x
+          tooltip: ""
           type: integer
       - y:
-          tooltip: integer y
+          tooltip: ""
           type: integer
       - val:
-          tooltip: float val
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osTerrainSetHeight(integer x, integer y, float val)`"
+    tooltip: ""
     categories:
       - opensim
     deprecated: true
@@ -18810,34 +18798,36 @@ functions:
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osTerrainFlush()`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osRegionRestart:
     arguments:
       - seconds:
-          tooltip: float seconds
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osRegionRestart(float seconds)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osRegionNotice:
     arguments:
       - agent_id:
-          tooltip: key agent_id
+          tooltip: ""
           type: key
       - msg:
-          tooltip: string msg
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
     tooltip: |-
+      **Threat Level:** VeryHigh
+
       Overloads:
       * `void osRegionNotice(string msg)`
       * `void osRegionNotice(key agent_id, string msg)`
@@ -18846,73 +18836,73 @@ functions:
   osConsoleCommand:
     arguments:
       - Command:
-          tooltip: string Command
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osConsoleCommand(string Command)`"
+    tooltip: "**Threat Level:** Severe"
     categories:
       - opensim
   osSetParcelMusicURL:
     arguments:
       - url:
-          tooltip: string url
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetParcelMusicURL(string url)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osSetParcelMediaURL:
     arguments:
       - url:
-          tooltip: string url
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetParcelMediaURL(string url)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osSetPrimFloatOnWater:
     arguments:
       - floatYN:
-          tooltip: integer floatYN
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetPrimFloatOnWater(integer floatYN)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osSetParcelSIPAddress:
     arguments:
       - SIPAddress:
-          tooltip: string SIPAddress
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetParcelSIPAddress(string SIPAddress)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osGetAgentIP:
     arguments:
       - agent:
-          tooltip: string agent
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetAgentIP(string agent)`"
+    tooltip: "**Threat Level:** Severe"
     categories:
       - opensim
   osGetAgents:
@@ -18921,56 +18911,58 @@ functions:
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list osGetAgents()`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osLocalTeleportAgent:
     arguments:
       - agent:
-          tooltip: key agent
+          tooltip: ""
           type: key
       - position:
-          tooltip: vector position
+          tooltip: ""
           type: vector
       - velocity:
-          tooltip: vector velocity
+          tooltip: ""
           type: vector
       - lookat:
-          tooltip: vector lookat
+          tooltip: ""
           type: vector
       - flags:
-          tooltip: integer flags
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osLocalTeleportAgent(key agent, vector position, vector
-      velocity, vector lookat, integer flags)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osTeleportAgent:
     arguments:
       - agent:
-          tooltip: string agent
+          tooltip: ""
           type: string
       - regionX:
-          tooltip: integer regionX
+          tooltip: ""
           type: integer
       - regionY:
-          tooltip: integer regionY
+          tooltip: ""
           type: integer
       - position:
-          tooltip: vector position
+          tooltip: ""
           type: vector
       - lookat:
-          tooltip: vector lookat
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
     tooltip: >-
+      **Threat Level:** Severe
+
+
       Overloads:
 
       * `void osTeleportAgent(string agent, string regionName, vector position,
@@ -18985,22 +18977,25 @@ functions:
   osTeleportOwner:
     arguments:
       - regionX:
-          tooltip: integer regionX
+          tooltip: ""
           type: integer
       - regionY:
-          tooltip: integer regionY
+          tooltip: ""
           type: integer
       - position:
-          tooltip: vector position
+          tooltip: ""
           type: vector
       - lookat:
-          tooltip: vector lookat
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
     tooltip: >-
+      **Threat Level:** None
+
+
       Overloads:
 
       * `void osTeleportOwner(string regionName, vector position, vector
@@ -19015,78 +19010,90 @@ functions:
   osAvatarPlayAnimation:
     arguments:
       - avatar:
-          tooltip: key avatar
+          tooltip: ""
           type: key
       - animation:
-          tooltip: string animation
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osAvatarPlayAnimation(key avatar, string animation)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osAvatarStopAnimation:
     arguments:
       - avatar:
-          tooltip: key avatar
+          tooltip: ""
           type: key
       - animation:
-          tooltip: string animation
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osAvatarStopAnimation(key avatar, string animation)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osForceAttachToAvatar:
     arguments:
       - attachment:
-          tooltip: integer attachment
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Attach the object containing this script to the avatar that owns it
+    tooltip: >-
+      **Threat Level:** High
+
+
+      Attach the object containing this script to the avatar that owns it
       without asking for PERMISSION_ATTACH
     categories:
       - opensim
   osForceAttachToAvatarFromInventory:
     arguments:
       - itemName:
-          tooltip: string itemName
+          tooltip: ""
           type: string
       - attachment:
-          tooltip: integer attachment
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Attach an inventory item in the object containing this script to the
+    tooltip: >-
+      **Threat Level:** High
+
+
+      Attach an inventory item in the object containing this script to the
       avatar that owns it without asking for PERMISSION_ATTACH
     categories:
       - opensim
   osForceAttachToOtherAvatarFromInventory:
     arguments:
       - rawAvatarId:
-          tooltip: string rawAvatarId
+          tooltip: ""
           type: string
       - itemName:
-          tooltip: string itemName
+          tooltip: ""
           type: string
       - attachmentPoint:
-          tooltip: integer attachmentPoint
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Attach an inventory item in the object containing this script to any
+    tooltip: >-
+      **Threat Level:** VeryHigh
+
+
+      Attach an inventory item in the object containing this script to any
       avatar in the region without asking for PERMISSION_ATTACH
     categories:
       - opensim
@@ -19096,115 +19103,130 @@ functions:
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Detach the object containing this script from the avatar it is attached
-      to without checking for PERMISSION_ATTACH
+    tooltip: >-
+      **Threat Level:** High
+
+
+      Detach the object containing this script from the avatar it is attached to
+      without checking for PERMISSION_ATTACH
     categories:
       - opensim
   osGetAvatarHomeURI:
     arguments:
       - uuid:
-          tooltip: string uuid
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetAvatarHomeURI(string uuid)`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osGetNumberOfAttachments:
     arguments:
       - avatar:
-          tooltip: key avatar
+          tooltip: ""
           type: key
       - attachmentPoints:
-          tooltip: list attachmentPoints
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: list
     sleep: 0
-    tooltip: Returns a strided list of the specified attachment points and the
-      number of attachments on those points
+    tooltip: >-
+      **Threat Level:** Moderate
+
+
+      Returns a strided list of the specified attachment points and the number
+      of attachments on those points
     categories:
       - opensim
   osForceOtherSit:
     arguments:
       - avatar:
-          tooltip: string avatar
+          tooltip: ""
           type: string
       - target:
-          tooltip: string target
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osForceOtherSit(string avatar, string target)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osMessageAttachments:
     arguments:
       - avatar:
-          tooltip: key avatar
+          tooltip: ""
           type: key
       - message:
-          tooltip: string message
+          tooltip: ""
           type: string
       - attachmentPoints:
-          tooltip: list attachmentPoints
+          tooltip: ""
           type: list
       - flags:
-          tooltip: integer flags
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Sends a specified message to the specified avatar's attachments on the
+    tooltip: >-
+      **Threat Level:** Moderate
+
+
+      Sends a specified message to the specified avatar's attachments on the
       specified attachment points
     categories:
       - opensim
   osMovePen:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - x:
-          tooltip: integer x
+          tooltip: ""
           type: integer
       - y:
-          tooltip: integer y
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osMovePen(string drawList, integer x, integer y)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawLine:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - startX:
-          tooltip: integer startX
+          tooltip: ""
           type: integer
       - startY:
-          tooltip: integer startY
+          tooltip: ""
           type: integer
       - endX:
-          tooltip: integer endX
+          tooltip: ""
           type: integer
       - endY:
-          tooltip: integer endY
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
     tooltip: >-
+      **Threat Level:** None
+
+
       Overloads:
 
       * `string osDrawLine(string drawList, integer startX, integer startY,
@@ -19216,373 +19238,368 @@ functions:
   osDrawText:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - text:
-          tooltip: string text
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawText(string drawList, string text)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osDrawEllipse:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - width:
-          tooltip: integer width
+          tooltip: ""
           type: integer
       - height:
-          tooltip: integer height
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawEllipse(string drawList, integer width, integer height)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawFilledEllipse:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - width:
-          tooltip: integer width
+          tooltip: ""
           type: integer
       - height:
-          tooltip: integer height
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawFilledEllipse(string drawList, integer width, integer
-      height)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawRectangle:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - width:
-          tooltip: integer width
+          tooltip: ""
           type: integer
       - height:
-          tooltip: integer height
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawRectangle(string drawList, integer width, integer height)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawFilledRectangle:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - width:
-          tooltip: integer width
+          tooltip: ""
           type: integer
       - height:
-          tooltip: integer height
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawFilledRectangle(string drawList, integer width, integer
-      height)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawPolygon:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - x:
-          tooltip: list x
+          tooltip: ""
           type: list
       - y:
-          tooltip: list y
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawPolygon(string drawList, list x, list y)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osDrawFilledPolygon:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - x:
-          tooltip: list x
+          tooltip: ""
           type: list
       - y:
-          tooltip: list y
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawFilledPolygon(string drawList, list x, list y)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawResetTransform:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawResetTransform(string drawList)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawRotationTransform:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - x:
-          tooltip: float x
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawRotationTransform(string drawList, float x)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawScaleTransform:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - x:
-          tooltip: float x
+          tooltip: ""
           type: float
       - y:
-          tooltip: float y
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawScaleTransform(string drawList, float x, float y)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osDrawTranslationTransform:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - x:
-          tooltip: float x
+          tooltip: ""
           type: float
       - y:
-          tooltip: float y
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawTranslationTransform(string drawList, float x, float y)`"
+    tooltip: ""
     categories:
       - opensim
   osSetFontName:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - fontName:
-          tooltip: string fontName
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetFontName(string drawList, string fontName)`"
+    tooltip: ""
     categories:
       - opensim
   osSetFontSize:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - fontSize:
-          tooltip: integer fontSize
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetFontSize(string drawList, integer fontSize)`"
+    tooltip: ""
     categories:
       - opensim
   osSetPenSize:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - penSize:
-          tooltip: integer penSize
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetPenSize(string drawList, integer penSize)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetPenColor:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - color:
-          tooltip: string color
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetPenColor(string drawList, string color)`"
+    tooltip: ""
     categories:
       - opensim
   osSetPenColour:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - colour:
-          tooltip: string colour
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetPenColour(string drawList, string colour)`"
+    tooltip: ""
     categories:
       - opensim
     deprecated: true
   osSetPenCap:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - direction:
-          tooltip: string direction
+          tooltip: ""
           type: string
       - type:
-          tooltip: string type
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSetPenCap(string drawList, string direction, string type)`"
+    tooltip: ""
     categories:
       - opensim
   osDrawImage:
     arguments:
       - drawList:
-          tooltip: string drawList
+          tooltip: ""
           type: string
       - width:
-          tooltip: integer width
+          tooltip: ""
           type: integer
       - height:
-          tooltip: integer height
+          tooltip: ""
           type: integer
       - imageUrl:
-          tooltip: string imageUrl
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDrawImage(string drawList, integer width, integer height,
-      string imageUrl)`"
+    tooltip: ""
     categories:
       - opensim
   osGetDrawStringSize:
     arguments:
       - contentType:
-          tooltip: string contentType
+          tooltip: ""
           type: string
       - text:
-          tooltip: string text
+          tooltip: ""
           type: string
       - fontName:
-          tooltip: string fontName
+          tooltip: ""
           type: string
       - fontSize:
-          tooltip: integer fontSize
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: vector
     sleep: 0
-    tooltip: "`vector osGetDrawStringSize(string contentType, string text, string
-      fontName, integer fontSize)`"
+    tooltip: ""
     categories:
       - opensim
   osSetRegionWaterHeight:
     arguments:
       - height:
-          tooltip: float height
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetRegionWaterHeight(float height)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osSetRegionSunSettings:
     arguments:
       - useEstateSun:
-          tooltip: integer useEstateSun
+          tooltip: ""
           type: integer
       - sunFixed:
-          tooltip: integer sunFixed
+          tooltip: ""
           type: integer
       - sunHour:
-          tooltip: float sunHour
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetRegionSunSettings(integer useEstateSun, integer sunFixed,
-      float sunHour)`"
+    tooltip: "**Threat Level:** Nuisance"
     categories:
       - opensim
   osSetEstateSunSettings:
     arguments:
       - sunFixed:
-          tooltip: integer sunFixed
+          tooltip: ""
           type: integer
       - sunHour:
-          tooltip: float sunHour
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetEstateSunSettings(integer sunFixed, float sunHour)`"
+    tooltip: "**Threat Level:** Nuisance"
     categories:
       - opensim
   osGetCurrentSunHour:
@@ -19591,62 +19608,62 @@ functions:
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetCurrentSunHour()`"
+    tooltip: ""
     categories:
       - opensim
   osGetSunParam:
     arguments:
       - param:
-          tooltip: string param
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetSunParam(string param)`"
+    tooltip: ""
     categories:
       - opensim
   osSunGetParam:
     arguments:
       - param:
-          tooltip: string param
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osSunGetParam(string param)`"
+    tooltip: ""
     categories:
       - opensim
     deprecated: true
   osSetSunParam:
     arguments:
       - param:
-          tooltip: string param
+          tooltip: ""
           type: string
       - value:
-          tooltip: float value
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetSunParam(string param, float value)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSunSetParam:
     arguments:
       - param:
-          tooltip: string param
+          tooltip: ""
           type: string
       - value:
-          tooltip: float value
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSunSetParam(string param, float value)`"
+    tooltip: ""
     categories:
       - opensim
     deprecated: true
@@ -19656,112 +19673,112 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osWindActiveModelPluginName()`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetWindParam:
     arguments:
       - plugin:
-          tooltip: string plugin
+          tooltip: ""
           type: string
       - param:
-          tooltip: string param
+          tooltip: ""
           type: string
       - value:
-          tooltip: float value
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetWindParam(string plugin, string param, float value)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osGetWindParam:
     arguments:
       - plugin:
-          tooltip: string plugin
+          tooltip: ""
           type: string
       - param:
-          tooltip: string param
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetWindParam(string plugin, string param)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osGetParcelDwell:
     arguments:
       - pos:
-          tooltip: vector pos
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osGetParcelDwell(vector pos)`"
+    tooltip: ""
     categories:
       - opensim
   osParcelJoin:
     arguments:
       - pos1:
-          tooltip: vector pos1
+          tooltip: ""
           type: vector
       - pos2:
-          tooltip: vector pos2
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osParcelJoin(vector pos1, vector pos2)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osParcelSubdivide:
     arguments:
       - pos1:
-          tooltip: vector pos1
+          tooltip: ""
           type: vector
       - pos2:
-          tooltip: vector pos2
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osParcelSubdivide(vector pos1, vector pos2)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osSetParcelDetails:
     arguments:
       - pos:
-          tooltip: vector pos
+          tooltip: ""
           type: vector
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetParcelDetails(vector pos, list rules)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osParcelSetDetails:
     arguments:
       - pos:
-          tooltip: vector pos
+          tooltip: ""
           type: vector
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osParcelSetDetails(vector pos, list rules)`"
+    tooltip: ""
     categories:
       - opensim
     deprecated: true
@@ -19771,7 +19788,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetPhysicsEngineName()`"
+    tooltip: ""
     categories:
       - opensim
   osGetPhysicsEngineType:
@@ -19780,7 +19797,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetPhysicsEngineType()`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osGetScriptEngineName:
@@ -19789,7 +19806,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetScriptEngineName()`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osGetSimulatorVersion:
@@ -19798,37 +19815,39 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetSimulatorVersion()`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osMessageObject:
     arguments:
       - objectUUID:
-          tooltip: key objectUUID
+          tooltip: ""
           type: key
       - message:
-          tooltip: string message
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osMessageObject(key objectUUID, string message)`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osMakeNotecard:
     arguments:
       - notecardName:
-          tooltip: string notecardName
+          tooltip: ""
           type: string
       - contents:
-          tooltip: string contents
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
     tooltip: |-
+      **Threat Level:** High
+
       Overloads:
       * `void osMakeNotecard(string notecardName, string contents)`
       * `void osMakeNotecard(string notecardName, list contents)`
@@ -19837,79 +19856,79 @@ functions:
   osGetNotecardLine:
     arguments:
       - name:
-          tooltip: string name
+          tooltip: ""
           type: string
       - line:
-          tooltip: integer line
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetNotecardLine(string name, integer line)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osGetNotecard:
     arguments:
       - name:
-          tooltip: string name
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetNotecard(string name)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osGetNumberOfNotecardLines:
     arguments:
       - name:
-          tooltip: string name
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osGetNumberOfNotecardLines(string name)`"
+    tooltip: "**Threat Level:** VeryHigh"
     categories:
       - opensim
   osAvatarName2Key:
     arguments:
       - firstname:
-          tooltip: string firstname
+          tooltip: ""
           type: string
       - lastname:
-          tooltip: string lastname
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osAvatarName2Key(string firstname, string lastname)`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osKey2Name:
     arguments:
       - id:
-          tooltip: string id
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osKey2Name(string id)`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osSHA256:
     arguments:
       - input:
-          tooltip: string input
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osSHA256(string input)`"
+    tooltip: ""
     categories:
       - opensim
   osGetGridNick:
@@ -19918,7 +19937,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetGridNick()`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetGridName:
@@ -19927,7 +19946,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetGridName()`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetGridLoginURI:
@@ -19936,7 +19955,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetGridLoginURI()`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osGetGridHomeURI:
@@ -19945,7 +19964,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetGridHomeURI()`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osGetGridGatekeeperURI:
@@ -19954,77 +19973,76 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetGridGatekeeperURI()`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osGetGridCustom:
     arguments:
       - id:
-          tooltip: string id
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetGridCustom(string id)`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osFormatString:
     arguments:
       - str:
-          tooltip: string str
+          tooltip: ""
           type: string
       - strings:
-          tooltip: list strings
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osFormatString(string str, list strings)`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osMatchString:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - pattern:
-          tooltip: string pattern
+          tooltip: ""
           type: string
       - start:
-          tooltip: integer start
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list osMatchString(string src, string pattern, integer start)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osReplaceString:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - pattern:
-          tooltip: string pattern
+          tooltip: ""
           type: string
       - replace:
-          tooltip: string replace
+          tooltip: ""
           type: string
       - count:
-          tooltip: integer count
+          tooltip: ""
           type: integer
       - start:
-          tooltip: integer start
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osReplaceString(string src, string pattern, string replace,
-      integer count, integer start)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osLoadedCreationDate:
@@ -20033,7 +20051,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osLoadedCreationDate()`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osLoadedCreationTime:
@@ -20042,7 +20060,7 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osLoadedCreationTime()`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osLoadedCreationID:
@@ -20051,28 +20069,28 @@ functions:
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osLoadedCreationID()`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osGetLinkPrimitiveParams:
     arguments:
       - linknumber:
-          tooltip: integer linknumber
+          tooltip: ""
           type: integer
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list osGetLinkPrimitiveParams(integer linknumber, list rules)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osIsNpc:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
@@ -20084,25 +20102,28 @@ functions:
   osNpcCreate:
     arguments:
       - user:
-          tooltip: string user
+          tooltip: ""
           type: string
       - name:
-          tooltip: string name
+          tooltip: ""
           type: string
       - position:
-          tooltip: vector position
+          tooltip: ""
           type: vector
       - notecard:
-          tooltip: string notecard
+          tooltip: ""
           type: string
       - options:
-          tooltip: integer options
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: key
     sleep: 0
     tooltip: >-
+      **Threat Level:** High
+
+
       Overloads:
 
       * `key osNpcCreate(string user, string name, vector position, string
@@ -20115,19 +20136,21 @@ functions:
   osNpcSaveAppearance:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - notecard:
-          tooltip: string notecard
+          tooltip: ""
           type: string
       - includeHuds:
-          tooltip: integer includeHuds
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: key
     sleep: 0
     tooltip: |-
+      **Threat Level:** High
+
       Overloads:
       * `key osNpcSaveAppearance(key npc, string notecard)`
       * `key osNpcSaveAppearance(key npc, string notecard, integer includeHuds)`
@@ -20136,130 +20159,135 @@ functions:
   osNpcLoadAppearance:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - notecard:
-          tooltip: string notecard
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcLoadAppearance(key npc, string notecard)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcGetPos:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: vector
     sleep: 0
-    tooltip: "`vector osNpcGetPos(key npc)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcMoveTo:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - position:
-          tooltip: vector position
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcMoveTo(key npc, vector position)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcMoveToTarget:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - target:
-          tooltip: vector target
+          tooltip: ""
           type: vector
       - options:
-          tooltip: integer options
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcMoveToTarget(key npc, vector target, integer options)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcGetOwner:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: key
     sleep: 0
-    tooltip: Get the owner of the NPC
+    tooltip: |-
+      **Threat Level:** None
+
+      Get the owner of the NPC
     categories:
       - opensim
   osNpcGetRot:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: rotation
     sleep: 0
-    tooltip: "`rotation osNpcGetRot(key npc)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcSetRot:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - rot:
-          tooltip: rotation rot
+          tooltip: ""
           type: rotation
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcSetRot(key npc, rotation rot)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcStopMoveToTarget:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcStopMoveToTarget(key npc)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcSay:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - channel:
-          tooltip: integer channel
+          tooltip: ""
           type: integer
       - message:
-          tooltip: string message
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
     tooltip: |-
+      **Threat Level:** High
+
       Overloads:
       * `void osNpcSay(key npc, string message)`
       * `void osNpcSay(key npc, integer channel, string message)`
@@ -20268,193 +20296,195 @@ functions:
   osNpcSayTo:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - target:
-          tooltip: key target
+          tooltip: ""
           type: key
       - channel:
-          tooltip: integer channel
+          tooltip: ""
           type: integer
       - message:
-          tooltip: string message
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcSayTo(key npc, key target, integer channel, string message)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcShout:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - channel:
-          tooltip: integer channel
+          tooltip: ""
           type: integer
       - message:
-          tooltip: string message
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcShout(key npc, integer channel, string message)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcSit:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - target:
-          tooltip: key target
+          tooltip: ""
           type: key
       - options:
-          tooltip: integer options
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcSit(key npc, key target, integer options)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcStand:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcStand(key npc)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcRemove:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcRemove(key npc)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcPlayAnimation:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - animation:
-          tooltip: string animation
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcPlayAnimation(key npc, string animation)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcStopAnimation:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - animation:
-          tooltip: string animation
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcStopAnimation(key npc, string animation)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcTouch:
     arguments:
       - npcLSL_Key:
-          tooltip: key npcLSL_Key
+          tooltip: ""
           type: key
       - object_key:
-          tooltip: key object_key
+          tooltip: ""
           type: key
       - link_num:
-          tooltip: integer link_num
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcTouch(key npcLSL_Key, key object_key, integer link_num)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcWhisper:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - channel:
-          tooltip: integer channel
+          tooltip: ""
           type: integer
       - message:
-          tooltip: string message
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcWhisper(key npc, integer channel, string message)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osNpcSetProfileAbout:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - about:
-          tooltip: string about
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcSetProfileAbout(key npc, string about)`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osNpcSetProfileImage:
     arguments:
       - npc:
-          tooltip: key npc
+          tooltip: ""
           type: key
       - image:
-          tooltip: string image
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osNpcSetProfileImage(key npc, string image)`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osOwnerSaveAppearance:
     arguments:
       - notecard:
-          tooltip: string notecard
+          tooltip: ""
           type: string
       - includeHuds:
-          tooltip: integer includeHuds
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: key
     sleep: 0
     tooltip: |-
+      **Threat Level:** High
+
       Overloads:
       * `key osOwnerSaveAppearance(string notecard)`
       * `key osOwnerSaveAppearance(string notecard, integer includeHuds)`
@@ -20463,19 +20493,22 @@ functions:
   osAgentSaveAppearance:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
       - notecard:
-          tooltip: string notecard
+          tooltip: ""
           type: string
       - includeHuds:
-          tooltip: integer includeHuds
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: key
     sleep: 0
     tooltip: >-
+      **Threat Level:** VeryHigh
+
+
       Overloads:
 
       * `key osAgentSaveAppearance(key agentId, string notecard)`
@@ -20490,19 +20523,19 @@ functions:
     func-id: 0
     return: key
     sleep: 0
-    tooltip: "`key osGetMapTexture()`"
+    tooltip: ""
     categories:
       - opensim
   osGetRegionMapTexture:
     arguments:
       - regionNameOrID:
-          tooltip: string regionNameOrID
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: key
     sleep: 0
-    tooltip: "`key osGetRegionMapTexture(string regionNameOrID)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osGetRegionSize:
@@ -20511,7 +20544,7 @@ functions:
     func-id: 0
     return: vector
     sleep: 0
-    tooltip: "`vector osGetRegionSize()`"
+    tooltip: ""
     categories:
       - opensim
   osGetRegionStats:
@@ -20520,7 +20553,7 @@ functions:
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list osGetRegionStats()`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osGetSimulatorMemory:
@@ -20529,7 +20562,7 @@ functions:
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osGetSimulatorMemory()`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osGetSimulatorMemoryKB:
@@ -20538,25 +20571,27 @@ functions:
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osGetSimulatorMemoryKB()`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osKickAvatar:
     arguments:
       - FirstName:
-          tooltip: string FirstName
+          tooltip: ""
           type: string
       - SurName:
-          tooltip: string SurName
+          tooltip: ""
           type: string
       - alert:
-          tooltip: string alert
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
     tooltip: |-
+      **Threat Level:** Severe
+
       Overloads:
       * `void osKickAvatar(string FirstName, string SurName, string alert)`
       * `void osKickAvatar(key agentId, string alert)`
@@ -20565,175 +20600,175 @@ functions:
   osSetSpeed:
     arguments:
       - UUID:
-          tooltip: key UUID
+          tooltip: ""
           type: key
       - SpeedModifier:
-          tooltip: float SpeedModifier
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetSpeed(key UUID, float SpeedModifier)`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osSetOwnerSpeed:
     arguments:
       - SpeedModifier:
-          tooltip: float SpeedModifier
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetOwnerSpeed(float SpeedModifier)`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osGetHealth:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetHealth(key agentId)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetHealth:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
       - health:
-          tooltip: float health
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetHealth(key agentId, float health)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osGetHealRate:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetHealRate(key agentId)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetHealRate:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
       - healrate:
-          tooltip: float healrate
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetHealRate(key agentId, float healrate)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osCauseHealing:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
       - healing:
-          tooltip: float healing
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osCauseHealing(key agentId, float healing)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osCauseDamage:
     arguments:
       - avatar:
-          tooltip: key avatar
+          tooltip: ""
           type: key
       - damage:
-          tooltip: float damage
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osCauseDamage(key avatar, float damage)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osDie:
     arguments:
       - uuid:
-          tooltip: key uuid
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osDie(key uuid)`"
+    tooltip: "**Threat Level:** Low"
     categories:
       - opensim
   osGetPrimitiveParams:
     arguments:
       - prim:
-          tooltip: key prim
+          tooltip: ""
           type: key
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list osGetPrimitiveParams(key prim, list rules)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetPrimitiveParams:
     arguments:
       - prim:
-          tooltip: key prim
+          tooltip: ""
           type: key
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetPrimitiveParams(key prim, list rules)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetProjectionParams:
     arguments:
       - prim:
-          tooltip: key prim
+          tooltip: ""
           type: key
       - projection:
-          tooltip: integer projection
+          tooltip: ""
           type: integer
       - texture:
-          tooltip: key texture
+          tooltip: ""
           type: key
       - fov:
-          tooltip: float fov
+          tooltip: ""
           type: float
       - focus:
-          tooltip: float focus
+          tooltip: ""
           type: float
       - amb:
-          tooltip: float amb
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
@@ -20758,7 +20793,7 @@ functions:
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list osGetAvatarList()`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetNPCList:
@@ -20767,31 +20802,31 @@ functions:
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list osGetNPCList()`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetGender:
     arguments:
       - rawAvatarId:
-          tooltip: key rawAvatarId
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetGender(key rawAvatarId)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osUnixTimeToTimestamp:
     arguments:
       - time:
-          tooltip: integer time
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osUnixTimeToTimestamp(integer time)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osForceBreakAllLinks:
@@ -20800,40 +20835,40 @@ functions:
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osForceBreakAllLinks()`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osForceBreakLink:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osForceBreakLink(integer linknum)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osForceCreateLink:
     arguments:
       - target:
-          tooltip: string target
+          tooltip: ""
           type: string
       - parent:
-          tooltip: integer parent
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osForceCreateLink(string target, integer parent)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osGetInventoryDesc:
     arguments:
       - item:
-          tooltip: string item
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
@@ -20848,64 +20883,64 @@ functions:
   osInviteToGroup:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osInviteToGroup(key agentId)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osEjectFromGroup:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osEjectFromGroup(key agentId)`"
+    tooltip: "**Threat Level:** VeryLow"
     categories:
       - opensim
   osSetTerrainTexture:
     arguments:
       - level:
-          tooltip: integer level
+          tooltip: ""
           type: integer
       - texture:
-          tooltip: key texture
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetTerrainTexture(integer level, key texture)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osSetTerrainTextureHeight:
     arguments:
       - corner:
-          tooltip: integer corner
+          tooltip: ""
           type: integer
       - low:
-          tooltip: float low
+          tooltip: ""
           type: float
       - high:
-          tooltip: float high
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetTerrainTextureHeight(integer corner, float low, float high)`"
+    tooltip: "**Threat Level:** High"
     categories:
       - opensim
   osIsUUID:
     arguments:
       - thing:
-          tooltip: string thing
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
@@ -20917,10 +20952,10 @@ functions:
   osMin:
     arguments:
       - a:
-          tooltip: float a
+          tooltip: ""
           type: float
       - b:
-          tooltip: float b
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
@@ -20932,10 +20967,10 @@ functions:
   osMax:
     arguments:
       - a:
-          tooltip: float a
+          tooltip: ""
           type: float
       - b:
-          tooltip: float b
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
@@ -20950,22 +20985,28 @@ functions:
     func-id: 0
     return: key
     sleep: 0
-    tooltip: Get the key of the object that rezzed this object
+    tooltip: |-
+      **Threat Level:** None
+
+      Get the key of the object that rezzed this object
     categories:
       - opensim
   osSetContentType:
     arguments:
       - id:
-          tooltip: key id
+          tooltip: ""
           type: key
       - type:
-          tooltip: string type
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Sets the response type for an HTTP request/response
+    tooltip: |-
+      **Threat Level:** Severe
+
+      Sets the response type for an HTTP request/response
     categories:
       - opensim
   osDropAttachment:
@@ -20974,7 +21015,10 @@ functions:
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Attempts to drop an attachment to the ground
+    tooltip: |-
+      **Threat Level:** Moderate
+
+      Attempts to drop an attachment to the ground
     categories:
       - opensim
   osForceDropAttachment:
@@ -20983,103 +21027,121 @@ functions:
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Attempts to drop an attachment to the ground while bypassing the script
+    tooltip: >-
+      **Threat Level:** High
+
+
+      Attempts to drop an attachment to the ground while bypassing the script
       permissions
     categories:
       - opensim
   osDropAttachmentAt:
     arguments:
       - pos:
-          tooltip: vector pos
+          tooltip: ""
           type: vector
       - rot:
-          tooltip: rotation rot
+          tooltip: ""
           type: rotation
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Attempts to drop an attachment at the specified coordinates
+    tooltip: |-
+      **Threat Level:** Moderate
+
+      Attempts to drop an attachment at the specified coordinates
     categories:
       - opensim
   osForceDropAttachmentAt:
     arguments:
       - pos:
-          tooltip: vector pos
+          tooltip: ""
           type: vector
       - rot:
-          tooltip: rotation rot
+          tooltip: ""
           type: rotation
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: Attempts to drop an attachment at the specified coordinates while
+    tooltip: >-
+      **Threat Level:** High
+
+
+      Attempts to drop an attachment at the specified coordinates while
       bypassing the script permissions
     categories:
       - opensim
   osListenRegex:
     arguments:
       - channelID:
-          tooltip: integer channelID
+          tooltip: ""
           type: integer
       - name:
-          tooltip: string name
+          tooltip: ""
           type: string
       - ID:
-          tooltip: string ID
+          tooltip: ""
           type: string
       - msg:
-          tooltip: string msg
+          tooltip: ""
           type: string
       - regexBitfield:
-          tooltip: integer regexBitfield
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: Identical to llListen except for a bitfield which indicates which
-      string parameters should be parsed as regex patterns
+    tooltip: >-
+      **Threat Level:** Low
+
+
+      Identical to llListen except for a bitfield which indicates which string
+      parameters should be parsed as regex patterns
     categories:
       - opensim
   osRegexIsMatch:
     arguments:
       - input:
-          tooltip: string input
+          tooltip: ""
           type: string
       - pattern:
-          tooltip: string pattern
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: Wraps to bool Regex.IsMatch(string input, string pattern)
+    tooltip: |-
+      **Threat Level:** Low
+
+      Wraps to bool Regex.IsMatch(string input, string pattern)
     categories:
       - opensim
   osRequestURL:
     arguments:
       - options:
-          tooltip: list options
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: key
     sleep: 0
-    tooltip: "`key osRequestURL(list options)`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osRequestSecureURL:
     arguments:
       - options:
-          tooltip: list options
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: key
     sleep: 0
-    tooltip: "`key osRequestSecureURL(list options)`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osCheckODE:
@@ -21088,34 +21150,34 @@ functions:
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osCheckODE()`"
+    tooltip: ""
     categories:
       - opensim
   osCollisionSound:
     arguments:
       - impact_sound:
-          tooltip: string impact_sound
+          tooltip: ""
           type: string
       - impact_volume:
-          tooltip: float impact_volume
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osCollisionSound(string impact_sound, float impact_volume)`"
+    tooltip: ""
     categories:
       - opensim
   osVolumeDetect:
     arguments:
       - detect:
-          tooltip: integer detect
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osVolumeDetect(integer detect)`"
+    tooltip: ""
     categories:
       - opensim
   osGetInertiaData:
@@ -21124,7 +21186,7 @@ functions:
     func-id: 0
     return: list
     sleep: 0
-    tooltip: "`list osGetInertiaData()`"
+    tooltip: ""
     categories:
       - opensim
   osClearInertia:
@@ -21133,418 +21195,414 @@ functions:
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osClearInertia()`"
+    tooltip: ""
     categories:
       - opensim
   osSetInertia:
     arguments:
       - mass:
-          tooltip: float mass
+          tooltip: ""
           type: float
       - centerOfMass:
-          tooltip: vector centerOfMass
+          tooltip: ""
           type: vector
       - principalInertiaScaled:
-          tooltip: vector principalInertiaScaled
+          tooltip: ""
           type: vector
       - rot:
-          tooltip: rotation rot
+          tooltip: ""
           type: rotation
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetInertia(float mass, vector centerOfMass, vector
-      principalInertiaScaled, rotation rot)`"
+    tooltip: ""
     categories:
       - opensim
   osSetInertiaAsBox:
     arguments:
       - mass:
-          tooltip: float mass
+          tooltip: ""
           type: float
       - boxSize:
-          tooltip: vector boxSize
+          tooltip: ""
           type: vector
       - centerOfMass:
-          tooltip: vector centerOfMass
+          tooltip: ""
           type: vector
       - rot:
-          tooltip: rotation rot
+          tooltip: ""
           type: rotation
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetInertiaAsBox(float mass, vector boxSize, vector
-      centerOfMass, rotation rot)`"
+    tooltip: ""
     categories:
       - opensim
   osSetInertiaAsSphere:
     arguments:
       - mass:
-          tooltip: float mass
+          tooltip: ""
           type: float
       - radius:
-          tooltip: float radius
+          tooltip: ""
           type: float
       - centerOfMass:
-          tooltip: vector centerOfMass
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetInertiaAsSphere(float mass, float radius, vector
-      centerOfMass)`"
+    tooltip: ""
     categories:
       - opensim
   osSetInertiaAsCylinder:
     arguments:
       - mass:
-          tooltip: float mass
+          tooltip: ""
           type: float
       - radius:
-          tooltip: float radius
+          tooltip: ""
           type: float
       - length:
-          tooltip: float length
+          tooltip: ""
           type: float
       - centerOfMass:
-          tooltip: vector centerOfMass
+          tooltip: ""
           type: vector
       - lslrot:
-          tooltip: rotation lslrot
+          tooltip: ""
           type: rotation
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetInertiaAsCylinder(float mass, float radius, float length,
-      vector centerOfMass, rotation lslrot)`"
+    tooltip: ""
     categories:
       - opensim
   osTeleportObject:
     arguments:
       - objectUUID:
-          tooltip: key objectUUID
+          tooltip: ""
           type: key
       - targetPos:
-          tooltip: vector targetPos
+          tooltip: ""
           type: vector
       - targetrotation:
-          tooltip: rotation targetrotation
+          tooltip: ""
           type: rotation
       - flags:
-          tooltip: integer flags
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osTeleportObject(key objectUUID, vector targetPos, rotation
-      targetrotation, integer flags)`"
+    tooltip: "**Threat Level:** Severe"
     categories:
       - opensim
   osGetLinkNumber:
     arguments:
       - name:
-          tooltip: string name
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osGetLinkNumber(string name)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osRound:
     arguments:
       - value:
-          tooltip: float value
+          tooltip: ""
           type: float
       - digits:
-          tooltip: integer digits
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osRound(float value, integer digits)`"
+    tooltip: ""
     categories:
       - opensim
   osVecMagSquare:
     arguments:
       - a:
-          tooltip: vector a
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osVecMagSquare(vector a)`"
+    tooltip: ""
     categories:
       - opensim
   osVecDistSquare:
     arguments:
       - a:
-          tooltip: vector a
+          tooltip: ""
           type: vector
       - b:
-          tooltip: vector b
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osVecDistSquare(vector a, vector b)`"
+    tooltip: ""
     categories:
       - opensim
   osAngleBetween:
     arguments:
       - a:
-          tooltip: vector a
+          tooltip: ""
           type: vector
       - b:
-          tooltip: vector b
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osAngleBetween(vector a, vector b)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osAdjustSoundVolume:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - volume:
-          tooltip: float volume
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osAdjustSoundVolume(integer linknum, float volume)`"
+    tooltip: ""
     categories:
       - opensim
   osLoopSound:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - sound:
-          tooltip: string sound
+          tooltip: ""
           type: string
       - volume:
-          tooltip: float volume
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osLoopSound(integer linknum, string sound, float volume)`"
+    tooltip: ""
     categories:
       - opensim
   osLoopSoundMaster:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - sound:
-          tooltip: string sound
+          tooltip: ""
           type: string
       - volume:
-          tooltip: float volume
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osLoopSoundMaster(integer linknum, string sound, float volume)`"
+    tooltip: ""
     categories:
       - opensim
   osLoopSoundSlave:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - sound:
-          tooltip: string sound
+          tooltip: ""
           type: string
       - volume:
-          tooltip: float volume
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osLoopSoundSlave(integer linknum, string sound, float volume)`"
+    tooltip: ""
     categories:
       - opensim
   osPlaySound:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - sound:
-          tooltip: string sound
+          tooltip: ""
           type: string
       - volume:
-          tooltip: float volume
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osPlaySound(integer linknum, string sound, float volume)`"
+    tooltip: ""
     categories:
       - opensim
   osPlaySoundSlave:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - sound:
-          tooltip: string sound
+          tooltip: ""
           type: string
       - volume:
-          tooltip: float volume
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osPlaySoundSlave(integer linknum, string sound, float volume)`"
+    tooltip: ""
     categories:
       - opensim
   osPreloadSound:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - sound:
-          tooltip: string sound
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osPreloadSound(integer linknum, string sound)`"
+    tooltip: ""
     categories:
       - opensim
   osSetSoundRadius:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - radius:
-          tooltip: float radius
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetSoundRadius(integer linknum, float radius)`"
+    tooltip: ""
     categories:
       - opensim
   osStopSound:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osStopSound(integer linknum)`"
+    tooltip: ""
     categories:
       - opensim
   osTriggerSound:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - sound:
-          tooltip: string sound
+          tooltip: ""
           type: string
       - volume:
-          tooltip: float volume
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osTriggerSound(integer linknum, string sound, float volume)`"
+    tooltip: ""
     categories:
       - opensim
   osTriggerSoundLimited:
     arguments:
       - linknum:
-          tooltip: integer linknum
+          tooltip: ""
           type: integer
       - sound:
-          tooltip: string sound
+          tooltip: ""
           type: string
       - volume:
-          tooltip: float volume
+          tooltip: ""
           type: float
       - top_north_east:
-          tooltip: vector top_north_east
+          tooltip: ""
           type: vector
       - bottom_south_west:
-          tooltip: vector bottom_south_west
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osTriggerSoundLimited(integer linknum, string sound, float
-      volume, vector top_north_east, vector bottom_south_west)`"
+    tooltip: ""
     categories:
       - opensim
   osDetectedCountry:
     arguments:
       - number:
-          tooltip: integer number
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osDetectedCountry(integer number)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetAgentCountry:
     arguments:
       - agentId:
-          tooltip: key agentId
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetAgentCountry(key agentId)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osStringSubString:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - start:
-          tooltip: integer start
+          tooltip: ""
           type: integer
       - length:
-          tooltip: integer length
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
     tooltip: |-
+      **Threat Level:** None
+
       Overloads:
       * `string osStringSubString(string src, integer start)`
       * `string osStringSubString(string src, integer start, integer length)`
@@ -21553,56 +21611,55 @@ functions:
   osStringStartsWith:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - value:
-          tooltip: string value
+          tooltip: ""
           type: string
       - ignorecase:
-          tooltip: integer ignorecase
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osStringStartsWith(string src, string value, integer
-      ignorecase)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osStringEndsWith:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - value:
-          tooltip: string value
+          tooltip: ""
           type: string
       - ignorecase:
-          tooltip: integer ignorecase
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osStringEndsWith(string src, string value, integer ignorecase)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osStringIndexOf:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - value:
-          tooltip: string value
+          tooltip: ""
           type: string
       - start:
-          tooltip: integer start
+          tooltip: ""
           type: integer
       - count:
-          tooltip: integer count
+          tooltip: ""
           type: integer
       - ignorecase:
-          tooltip: integer ignorecase
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
@@ -21620,19 +21677,19 @@ functions:
   osStringLastIndexOf:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - value:
-          tooltip: string value
+          tooltip: ""
           type: string
       - start:
-          tooltip: integer start
+          tooltip: ""
           type: integer
       - count:
-          tooltip: integer count
+          tooltip: ""
           type: integer
       - ignorecase:
-          tooltip: integer ignorecase
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
@@ -21651,49 +21708,49 @@ functions:
   osStringRemove:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - start:
-          tooltip: integer start
+          tooltip: ""
           type: integer
       - count:
-          tooltip: integer count
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osStringRemove(string src, integer start, integer count)`"
+    tooltip: ""
     categories:
       - opensim
   osStringReplace:
     arguments:
       - src:
-          tooltip: string src
+          tooltip: ""
           type: string
       - oldvalue:
-          tooltip: string oldvalue
+          tooltip: ""
           type: string
       - newvalue:
-          tooltip: string newvalue
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osStringReplace(string src, string oldvalue, string newvalue)`"
+    tooltip: ""
     categories:
       - opensim
   osApproxEquals:
     arguments:
       - a:
-          tooltip: float a
+          tooltip: ""
           type: float
       - b:
-          tooltip: float b
+          tooltip: ""
           type: float
       - margin:
-          tooltip: float margin
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
@@ -21712,37 +21769,37 @@ functions:
   osGetInventoryLastOwner:
     arguments:
       - itemNameOrId:
-          tooltip: string itemNameOrId
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: key
     sleep: 0
-    tooltip: "`key osGetInventoryLastOwner(string itemNameOrId)`"
+    tooltip: ""
     categories:
       - opensim
   osGetInventoryItemKey:
     arguments:
       - name:
-          tooltip: string name
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: key
     sleep: 0
-    tooltip: "`key osGetInventoryItemKey(string name)`"
+    tooltip: ""
     categories:
       - opensim
   osGetInventoryName:
     arguments:
       - itemId:
-          tooltip: key itemId
+          tooltip: ""
           type: key
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetInventoryName(key itemId)`"
+    tooltip: ""
     categories:
       - opensim
   osGetLastChangedEventKey:
@@ -21751,7 +21808,7 @@ functions:
     func-id: 0
     return: key
     sleep: 0
-    tooltip: "`key osGetLastChangedEventKey()`"
+    tooltip: ""
     categories:
       - opensim
   osGetPSTWallclock:
@@ -21760,25 +21817,27 @@ functions:
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetPSTWallclock()`"
+    tooltip: ""
     categories:
       - opensim
   osSlerp:
     arguments:
       - a:
-          tooltip: rotation a
+          tooltip: ""
           type: rotation
       - b:
-          tooltip: rotation b
+          tooltip: ""
           type: rotation
       - amount:
-          tooltip: float amount
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: rotation
     sleep: 0
     tooltip: |-
+      **Threat Level:** None
+
       Overloads:
       * `rotation osSlerp(rotation a, rotation b, float amount)`
       * `vector osSlerp(vector a, vector b, float amount)`
@@ -21787,52 +21846,52 @@ functions:
   osResetAllScripts:
     arguments:
       - AllLinkset:
-          tooltip: integer AllLinkset
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osResetAllScripts(integer AllLinkset)`"
+    tooltip: ""
     categories:
       - opensim
   osIsNotValidNumber:
     arguments:
       - v:
-          tooltip: float v
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osIsNotValidNumber(float v)`"
+    tooltip: ""
     categories:
       - opensim
   osSetSitActiveRange:
     arguments:
       - v:
-          tooltip: float v
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetSitActiveRange(float v)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetLinkSitActiveRange:
     arguments:
       - linkNumber:
-          tooltip: integer linkNumber
+          tooltip: ""
           type: integer
       - v:
-          tooltip: float v
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetLinkSitActiveRange(integer linkNumber, float v)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetSitActiveRange:
@@ -21841,46 +21900,46 @@ functions:
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetSitActiveRange()`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetLinkSitActiveRange:
     arguments:
       - linkNumber:
-          tooltip: integer linkNumber
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetLinkSitActiveRange(integer linkNumber)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetStandTarget:
     arguments:
       - v:
-          tooltip: vector v
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetStandTarget(vector v)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osSetLinkStandTarget:
     arguments:
       - linkNumber:
-          tooltip: integer linkNumber
+          tooltip: ""
           type: integer
       - v:
-          tooltip: vector v
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osSetLinkStandTarget(integer linkNumber, vector v)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetStandTarget:
@@ -21889,19 +21948,19 @@ functions:
     func-id: 0
     return: vector
     sleep: 0
-    tooltip: "`vector osGetStandTarget()`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osGetLinkStandTarget:
     arguments:
       - linkNumber:
-          tooltip: integer linkNumber
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: vector
     sleep: 0
-    tooltip: "`vector osGetLinkStandTarget(integer linkNumber)`"
+    tooltip: "**Threat Level:** None"
     categories:
       - opensim
   osClearObjectAnimations:
@@ -21910,7 +21969,7 @@ functions:
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osClearObjectAnimations()`"
+    tooltip: ""
     categories:
       - opensim
   osGetApparentTime:
@@ -21919,19 +21978,19 @@ functions:
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetApparentTime()`"
+    tooltip: ""
     categories:
       - opensim
   osGetApparentTimeString:
     arguments:
       - format24:
-          tooltip: integer format24
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetApparentTimeString(integer format24)`"
+    tooltip: ""
     categories:
       - opensim
   osGetApparentRegionTime:
@@ -21940,158 +21999,154 @@ functions:
     func-id: 0
     return: float
     sleep: 0
-    tooltip: "`float osGetApparentRegionTime()`"
+    tooltip: ""
     categories:
       - opensim
   osGetApparentRegionTimeString:
     arguments:
       - format24:
-          tooltip: integer format24
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: string
     sleep: 0
-    tooltip: "`string osGetApparentRegionTimeString(integer format24)`"
+    tooltip: ""
     categories:
       - opensim
   osReplaceAgentEnvironment:
     arguments:
       - agentkey:
-          tooltip: key agentkey
+          tooltip: ""
           type: key
       - transition:
-          tooltip: integer transition
+          tooltip: ""
           type: integer
       - daycycle:
-          tooltip: string daycycle
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osReplaceAgentEnvironment(key agentkey, integer transition,
-      string daycycle)`"
+    tooltip: "**Threat Level:** Moderate"
     categories:
       - opensim
   osReplaceParcelEnvironment:
     arguments:
       - transition:
-          tooltip: integer transition
+          tooltip: ""
           type: integer
       - daycycle:
-          tooltip: string daycycle
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osReplaceParcelEnvironment(integer transition, string daycycle)`"
+    tooltip: ""
     categories:
       - opensim
   osReplaceRegionEnvironment:
     arguments:
       - transition:
-          tooltip: integer transition
+          tooltip: ""
           type: integer
       - daycycle:
-          tooltip: string daycycle
+          tooltip: ""
           type: string
       - daylen:
-          tooltip: float daylen
+          tooltip: ""
           type: float
       - dayoffset:
-          tooltip: float dayoffset
+          tooltip: ""
           type: float
       - altitude1:
-          tooltip: float altitude1
+          tooltip: ""
           type: float
       - altitude2:
-          tooltip: float altitude2
+          tooltip: ""
           type: float
       - altitude3:
-          tooltip: float altitude3
+          tooltip: ""
           type: float
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osReplaceRegionEnvironment(integer transition, string
-      daycycle, float daylen, float dayoffset, float altitude1, float altitude2,
-      float altitude3)`"
+    tooltip: ""
     categories:
       - opensim
   osResetEnvironment:
     arguments:
       - parcelOrRegion:
-          tooltip: integer parcelOrRegion
+          tooltip: ""
           type: integer
       - transition:
-          tooltip: integer transition
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osResetEnvironment(integer parcelOrRegion, integer transition)`"
+    tooltip: ""
     categories:
       - opensim
   osParticleSystem:
     arguments:
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osParticleSystem(list rules)`"
+    tooltip: ""
     categories:
       - opensim
   osLinkParticleSystem:
     arguments:
       - linknumber:
-          tooltip: integer linknumber
+          tooltip: ""
           type: integer
       - rules:
-          tooltip: list rules
+          tooltip: ""
           type: list
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osLinkParticleSystem(integer linknumber, list rules)`"
+    tooltip: ""
     categories:
       - opensim
   osNpcLookAt:
     arguments:
       - npckey:
-          tooltip: key npckey
+          tooltip: ""
           type: key
       - type:
-          tooltip: integer type
+          tooltip: ""
           type: integer
       - objkey:
-          tooltip: key objkey
+          tooltip: ""
           type: key
       - offset:
-          tooltip: vector offset
+          tooltip: ""
           type: vector
     energy: 10
     func-id: 0
     return: integer
     sleep: 0
-    tooltip: "`integer osNpcLookAt(key npckey, integer type, key objkey, vector
-      offset)`"
+    tooltip: ""
     categories:
       - opensim
   osAvatarType:
     arguments:
       - sFirstName:
-          tooltip: string sFirstName
+          tooltip: ""
           type: string
       - sLastName:
-          tooltip: string sLastName
+          tooltip: ""
           type: string
     energy: 10
     func-id: 0
@@ -22106,19 +22161,19 @@ functions:
   osListSortInPlace:
     arguments:
       - src:
-          tooltip: list src
+          tooltip: ""
           type: list
       - stride:
-          tooltip: integer stride
+          tooltip: ""
           type: integer
       - ascending:
-          tooltip: integer ascending
+          tooltip: ""
           type: integer
     energy: 10
     func-id: 0
     return: void
     sleep: 0
-    tooltip: "`void osListSortInPlace(list src, integer stride, integer ascending)`"
+    tooltip: ""
     categories:
       - opensim
 types:

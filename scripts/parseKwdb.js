@@ -7,10 +7,21 @@ const { parse, stringify } = require('yaml');
 const kwdbPath = path.join(__dirname, '..', 'kwdb.xml');
 const lslYamlPath = path.join(__dirname, '..', 'lsl_definitions.yaml');
 const osslYamlPath = path.join(__dirname, '..', 'ossl_definitions.yaml');
+const threatLevelsPath = path.join(__dirname, '..', 'osslThreatLevels.json');
 
 console.log('Reading kwdb.xml and lsl_definitions.yaml...');
 const kwdbContent = fs.readFileSync(kwdbPath, 'utf8');
 const baseYaml = parse(fs.readFileSync(lslYamlPath, 'utf8'));
+
+// Build a lowercase-keyed threat-level lookup from osslThreatLevels.json
+// The JSON groups PascalCase names under each level, e.g. { "High": ["OsNpcCreate", ...] }
+const threatLevelMap = {}; // lowercase name -> level string
+const rawThreatLevels = JSON.parse(fs.readFileSync(threatLevelsPath, 'utf8'));
+for (const [level, names] of Object.entries(rawThreatLevels)) {
+  for (const name of names) {
+    threatLevelMap[name.toLowerCase()] = level;
+  }
+}
 
 // Configure XML parser
 const parser = new XMLParser({
@@ -74,7 +85,7 @@ for (const c of constants) {
     value = parseInt(value, 10);
   }
 
-  const tooltip = extractDescription(c.description) || `OpenSim constant ${name}`;
+  const tooltip = extractDescription(c.description) || '';
   const isDeprecated = c['@_status'] === 'deprecated';
 
   osslData.constants[name] = {
@@ -113,7 +124,7 @@ for (const fn of functions) {
     if (pName && pType) {
       args.push({
         [pName]: {
-          tooltip: `${pType} ${pName}`,
+          tooltip: '',
           type: pType
         }
       });
@@ -154,7 +165,16 @@ for (const [name, list] of Object.entries(overloads)) {
       combinedTooltip += '\n\n' + desc;
     }
   } else {
-    combinedTooltip = longest.tooltip || `\`${longest.signature}\``;
+    combinedTooltip = longest.tooltip || '';
+  }
+
+  // Prepend threat level if known
+  const threatLevel = threatLevelMap[name.toLowerCase()];
+  if (threatLevel) {
+    const threatLine = `**Threat Level:** ${threatLevel}`;
+    combinedTooltip = combinedTooltip
+      ? `${threatLine}\n\n${combinedTooltip}`
+      : threatLine;
   }
 
   osslData.functions[name] = {
