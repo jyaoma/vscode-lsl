@@ -1,7 +1,10 @@
 {
   "name": "LSL",
   "scopeName": "source.lsl",
-  "fileTypes": [".lsl"],
+  "fileTypes": [
+    ".lsl",
+    ".ossl"
+  ],
   "patterns": [
     {
       "include": "#comment"
@@ -948,9 +951,7 @@
         "1": {
           "name": "keyword.control.preprocessor.case.lsl"
         },
-        "2": {
-          
-        }
+        "2": {}
       },
       "end": "(?<=})|(?=case|default)",
       "name": "block.case.lsl",

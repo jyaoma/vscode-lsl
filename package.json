@@ -17,7 +17,9 @@
   "keywords": [
     "LSL",
     "Second Life",
-    "Linden"
+    "Linden",
+    "OpenSim",
+    "OSSL"
   ],
   "engines": {
     "vscode": "^1.75.0"
@@ -38,31 +40,7 @@
           "markdownDescription": "Additional absolute directory paths to search when resolving `#include` directives. Paths are searched in order after the directory of the current script.",
           "scope": "resource"
         }
-      },
-      "languages": [
-        {
-          "id": "lsl",
-          "aliases": [
-            "LSL",
-            "lsl"
-          ],
-          "extensions": [
-            ".lsl"
-          ],
-          "configuration": "./language-configuration.json",
-          "icon": {
-            "light": "./icons/lsl.png",
-            "dark": "./icons/lsl.png"
-          }
-        }
-      ],
-      "grammars": [
-        {
-          "language": "lsl",
-          "scopeName": "source.lsl",
-          "path": "./syntaxes/lsl.tmLanguage.json"
-        }
-      ]
+      }
     },
     "languages": [
       {
@@ -74,7 +52,27 @@
         "extensions": [
           ".lsl"
         ],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/lsl.png",
+          "dark": "./icons/lsl.png"
+        }
+      },
+      {
+        "id": "ossl",
+        "aliases": [
+          "OpenSim Script",
+          "OSSL",
+          "ossl"
+        ],
+        "extensions": [
+          ".ossl"
+        ],
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/lsl.png",
+          "dark": "./icons/lsl.png"
+        }
       }
     ],
     "grammars": [
@@ -82,11 +80,20 @@
         "language": "lsl",
         "scopeName": "source.lsl",
         "path": "./syntaxes/lsl.tmLanguage.json"
+      },
+      {
+        "language": "ossl",
+        "scopeName": "source.lsl",
+        "path": "./syntaxes/lsl.tmLanguage.json"
       }
     ],
     "snippets": [
       {
         "language": "lsl",
+        "path": "./snippets.json"
+      },
+      {
+        "language": "ossl",
         "path": "./snippets.json"
       }
     ]
@@ -106,6 +113,7 @@
     "@typescript-eslint/eslint-plugin": "^7.1.0",
     "@typescript-eslint/parser": "^7.1.0",
     "eslint": "^8.57.0",
+    "fast-xml-parser": "^5.12.0",
     "mocha": "^10.3.0",
     "typescript": "^5.3.3"
   },
