@@ -108,3 +108,11 @@ export type LSLJumpLabel = {
 	uri?: string;
 	isDefinition: boolean;
 }
+
+export type LSLState = {
+	name: string;
+	line: number;
+	column: number;
+	uri?: string;
+	isIncluded?: boolean;
+}

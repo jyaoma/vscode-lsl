@@ -97,7 +97,7 @@ function stripPreprocessorDirectives(text: string): string {
     return result.join('\n');
 }
 
-import { scanDocumentForVariables, scanDocumentForUserFunctions } from './scanner';
+import { scanDocumentForVariables, scanDocumentForUserFunctions, scanDocumentForStates } from './scanner';
 import { LSLType } from './lslTypes';
 
 /**
@@ -131,17 +131,39 @@ function escapeRegExp(s: string): string {
  * Returns the set of global variable names declared in a document (i.e. outside
  * of any function or event handler).
  */
-function findGlobalVariableNames(text: string, documentUri?: string): Set<string> {
+function findGlobalVariableNames(text: string, documentUri?: string, includePaths: string[] = []): Set<string> {
     const names = new Set<string>();
     if (!documentUri) return names;
 
-    const variables = scanDocumentForVariables(text, documentUri);
+    const variables = scanDocumentForVariables(text, documentUri, undefined, includePaths);
     Object.values(variables).forEach((v) => {
         if (v.isGlobal && !v.isPreprocessor) {
             names.add(v.name);
         }
     });
     return names;
+}
+
+/**
+ * Returns true if the identifier at (line, character) is immediately preceded
+ * by the `state` keyword (e.g. `state dead;`).
+ */
+function isStateTransitionAt(lines: string[], line: number, character: number): boolean {
+    const currentLine = lines[line];
+    if (currentLine === undefined) return false;
+
+    const before = currentLine.slice(0, character).replace(/\/\*.*?\*\//g, ' ');
+    if (/\bstate\s+$/.test(before)) {
+        return true;
+    }
+    if (before.trim() === '') {
+        for (let i = line - 1; i >= 0; i--) {
+            const prev = lines[i].replace(/\/\/.*$/, '').replace(/\/\*.*?\*\//g, ' ').trimEnd();
+            if (prev === '') continue;
+            return /\bstate$/.test(prev);
+        }
+    }
+    return false;
 }
 
 /** Matches a leading `if` / `while` condition, returning the text inside the parens. */
@@ -263,7 +285,7 @@ function findSwitchCaseLines(text: string): Set<number> {
  *   E10006 "undeclared" errors for built-in items that Tailslide may not recognize
  *   due to being outdated.
  */
-export async function parseLSL(text: string, documentUri?: string, builtinIdentifiers?: Set<string>): Promise<Diagnostic[]> {
+export async function parseLSL(text: string, documentUri?: string, builtinIdentifiers?: Set<string>, includePaths: string[] = []): Promise<Diagnostic[]> {
     if (!parserModule) {
         await initParser();
     }
@@ -294,17 +316,24 @@ export async function parseLSL(text: string, documentUri?: string, builtinIdenti
         }
     });
 
+    const includedStates = new Set<string>();
     if (documentUri) {
-        const includedVars = scanDocumentForVariables(text, documentUri);
+        const includedVars = scanDocumentForVariables(text, documentUri, undefined, includePaths);
         Object.values(includedVars).forEach((v) => {
             preprocessorDefines.add(v.name);
             if (v.type === LSLType.List) {
                 listVariableNames.add(v.name);
             }
         });
-        const includedFuncs = scanDocumentForUserFunctions(text, documentUri);
+        const includedFuncs = scanDocumentForUserFunctions(text, documentUri, undefined, includePaths);
         Object.keys(includedFuncs).forEach((fn) => {
             preprocessorDefines.add(fn);
+        });
+        const states = scanDocumentForStates(text, documentUri, undefined, includePaths);
+        Object.values(states).forEach((s) => {
+            if (s.isIncluded) {
+                includedStates.add(s.name);
+            }
         });
     }
 
@@ -313,7 +342,7 @@ export async function parseLSL(text: string, documentUri?: string, builtinIdenti
     const switchCaseLines = findSwitchCaseLines(text);
     // Global variable names, whose `if` tests Tailslide may report
     // false-positive E20013 errors for.
-    const globalVariableNames = findGlobalVariableNames(text, documentUri);
+    const globalVariableNames = findGlobalVariableNames(text, documentUri, includePaths);
 
     try {
         // Strip preprocessor directive lines before parsing — Tailslide does not understand
@@ -345,6 +374,9 @@ export async function parseLSL(text: string, documentUri?: string, builtinIdenti
             if (undeclaredMatch) {
                 const identifierName = undeclaredMatch[1];
                 if (preprocessorDefines.has(identifierName)) {
+                    continue;
+                }
+                if (includedStates.has(identifierName) && isStateTransitionAt(lines, error.startLine, error.startCharacter)) {
                     continue;
                 }
                 // Built-in LSL items (functions, constants, events, types, keywords)

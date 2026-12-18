@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
 import getCommentedOutSections from './comments';
-import { LSLType, LSLVariable, LSLFunctionCall, LSLFunction, LSLJumpLabel } from './lslTypes';
+import { LSLType, LSLVariable, LSLFunctionCall, LSLFunction, LSLJumpLabel, LSLState } from './lslTypes';
 import getQuoteRanges from './quoteRanges';
 import { convertToType } from './types';
 import getScopes from './scopes';
@@ -84,6 +84,32 @@ export const extractIncludes = (document: string): string[] => {
   });
 
   return includes;
+};
+
+const scanIncludes = (
+  document: string,
+  documentUri: string | undefined,
+  visited: Set<string>,
+  includePaths: string[],
+  onInclude: (content: string, incUri: string) => void
+): void => {
+  if (!documentUri) return;
+  const normPath = uriToFilePath(documentUri).toLowerCase();
+  visited.add(normPath);
+  const includes = extractIncludes(document);
+  for (const inc of includes) {
+    const resolved = resolveIncludePath(documentUri, inc, includePaths);
+    if (resolved && !visited.has(resolved.toLowerCase())) {
+      visited.add(resolved.toLowerCase());
+      const incUri = filePathToUri(resolved);
+      try {
+        const content = fs.readFileSync(resolved, 'utf8');
+        onInclude(content, incUri);
+      } catch (err) {
+        console.error(`Error reading include ${resolved}:`, err);
+      }
+    }
+  }
 };
 
 export const scanDocumentForUserFunctions = (
@@ -197,33 +223,18 @@ export const scanDocumentForUserFunctions = (
     }
   });
 
-  if (documentUri) {
-    const normPath = uriToFilePath(documentUri).toLowerCase();
-    visited.add(normPath);
-    const includes = extractIncludes(document);
-    for (const inc of includes) {
-      const resolved = resolveIncludePath(documentUri, inc, includePaths);
-      if (resolved && !visited.has(resolved.toLowerCase())) {
-        visited.add(resolved.toLowerCase());
-        const incUri = filePathToUri(resolved);
-        try {
-          const content = fs.readFileSync(resolved, 'utf8');
-          const incFuncs = scanDocumentForUserFunctions(content, incUri, visited, includePaths);
-          for (const [name, func] of Object.entries(incFuncs)) {
-            if (!userFunctions[name]) {
-              userFunctions[name] = {
-                ...func,
-                isIncluded: true,
-                uri: func.uri || incUri,
-              };
-            }
-          }
-        } catch (err) {
-          console.error(`Error reading include ${resolved}:`, err);
-        }
+  scanIncludes(document, documentUri, visited, includePaths, (content, incUri) => {
+    const incFuncs = scanDocumentForUserFunctions(content, incUri, visited, includePaths);
+    for (const [name, func] of Object.entries(incFuncs)) {
+      if (!userFunctions[name]) {
+        userFunctions[name] = {
+          ...func,
+          isIncluded: true,
+          uri: func.uri || incUri,
+        };
       }
     }
-  }
+  });
 
   return userFunctions;
 };
@@ -457,36 +468,75 @@ export const scanDocumentForVariables = (
     });
   });
 
-  if (documentUri) {
-    const normPath = uriToFilePath(documentUri).toLowerCase();
-    visited.add(normPath);
-    const includes = extractIncludes(document);
-    for (const inc of includes) {
-      const resolved = resolveIncludePath(documentUri, inc, includePaths);
-      if (resolved && !visited.has(resolved.toLowerCase())) {
-        visited.add(resolved.toLowerCase());
-        const incUri = filePathToUri(resolved);
-        try {
-          const content = fs.readFileSync(resolved, 'utf8');
-          const incVars = scanDocumentForVariables(content, incUri, visited, includePaths);
-          for (const incVar of Object.values(incVars)) {
-            const key = `${incVar.uri || incUri}:${incVar.name}:${incVar.line}`;
-            if (!allVariables[key]) {
-              allVariables[key] = {
-                ...incVar,
-                isIncluded: true,
-                uri: incVar.uri || incUri,
-              };
-            }
-          }
-        } catch (err) {
-          console.error(`Error reading include ${resolved}:`, err);
-        }
+  scanIncludes(document, documentUri, visited, includePaths, (content, incUri) => {
+    const incVars = scanDocumentForVariables(content, incUri, visited, includePaths);
+    for (const incVar of Object.values(incVars)) {
+      const key = `${incVar.uri || incUri}:${incVar.name}:${incVar.line}`;
+      if (!allVariables[key]) {
+        allVariables[key] = {
+          ...incVar,
+          isIncluded: true,
+          uri: incVar.uri || incUri,
+        };
       }
     }
-  }
+  });
 
   return allVariables;
+};
+
+/**
+ * Scans the document and its #include'd files for custom LSL state declarations
+ * (e.g. `state dead { ... }`).
+ */
+export const scanDocumentForStates = (
+  document: string,
+  documentUri?: string,
+  visited = new Set<string>(),
+  includePaths: string[] = []
+): { [name: string]: LSLState } => {
+  const states: { [name: string]: LSLState } = {};
+  const scopes = getScopes(document);
+  const lines = document.split('\n');
+
+  scopes.scopes.forEach((scope) => {
+    if (scope.parentIndex !== 0 || !scope.name) return;
+    const stateMatch = scope.name.match(/^state\s+([a-zA-Z_][a-zA-Z0-9_]*)$/);
+    if (!stateMatch) return;
+
+    const stateName = stateMatch[1];
+    const lineNum = scope.nameStartLine ?? scope.startLine;
+    const lineText = lines[lineNum] ?? '';
+    const searchStart = scope.nameStartCol ?? 0;
+    const declMatch = lineText.slice(searchStart).match(/\bstate\s+([a-zA-Z_][a-zA-Z0-9_]*)/);
+    const colNum = declMatch && declMatch.index !== undefined
+      ? searchStart + declMatch.index + declMatch[0].indexOf(stateName)
+      : lineText.indexOf(stateName, searchStart);
+
+    if (colNum !== -1 && !states[stateName]) {
+      states[stateName] = {
+        name: stateName,
+        line: lineNum,
+        column: colNum,
+        uri: documentUri,
+      };
+    }
+  });
+
+  scanIncludes(document, documentUri, visited, includePaths, (content, incUri) => {
+    const incStates = scanDocumentForStates(content, incUri, visited, includePaths);
+    for (const [name, state] of Object.entries(incStates)) {
+      if (!states[name]) {
+        states[name] = {
+          ...state,
+          isIncluded: true,
+          uri: state.uri || incUri,
+        };
+      }
+    }
+  });
+
+  return states;
 };
 
 const allFunctions: { [key: string]: LSLFunction } = JSON.parse(

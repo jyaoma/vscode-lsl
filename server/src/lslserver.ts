@@ -37,6 +37,7 @@ import type {
   LSLDefinitionYaml,
   LSLFunction,
   LSLFunctionCall,
+  LSLState,
 } from './lslTypes';
 import { LSLType } from './lslTypes';
 
@@ -46,6 +47,7 @@ import {
   scanDocumentForFunctionCalls,
   scanDocumentForUserFunctions,
   scanDocumentForJumpLabels,
+  scanDocumentForStates,
   Variables,
   JumpLabelMap,
 } from './scanner';
@@ -571,6 +573,7 @@ documents.onDidClose((e) => {
 const allVariables: { [uri: string]: Variables } = {};
 const allUserFunctions: { [uri: string]: { [name: string]: LSLFunction } } = {};
 const allJumpLabels: { [uri: string]: JumpLabelMap } = {};
+const allStates: { [uri: string]: { [name: string]: LSLState } } = {};
 
 // The content of a text document has changed. This event is emitted
 // when the text document first opened or when its content has changed.
@@ -586,6 +589,7 @@ documents.onDidChangeContent((change) => {
       allVariables[uri] = scanDocumentForVariables(text, uri, undefined, includePaths);
       allUserFunctions[uri] = scanDocumentForUserFunctions(text, uri, undefined, includePaths);
       allJumpLabels[uri] = scanDocumentForJumpLabels(text, uri);
+      allStates[uri] = scanDocumentForStates(text, uri, undefined, includePaths);
     } catch (e) {
       console.error('Error processing document change:', e);
     }
@@ -649,6 +653,37 @@ connection.onCompletion(
               detail: `@label ${label.name}`,
               documentation: 'Jump target',
             }));
+        }
+
+        const stateContextMatch = textBeforeCursor.match(/\bstate\s+([a-zA-Z_]*)$/i);
+        if (stateContextMatch) {
+          if (!allStates[params.textDocument.uri]) {
+            allStates[params.textDocument.uri] = scanDocumentForStates(
+              document.getText(),
+              params.textDocument.uri,
+              undefined,
+              getIncludePaths(params.textDocument.uri)
+            );
+          }
+          const prefix = stateContextMatch[1] || '';
+          const stateItems: CompletionItem[] = Object.values(allStates[params.textDocument.uri])
+            .filter((s) => s.name.startsWith(prefix))
+            .map<CompletionItem>((s) => ({
+              label: s.name,
+              kind: CompletionItemKind.Struct,
+              data: s.name,
+              detail: `state ${s.name}`,
+              documentation: s.isIncluded ? 'Included state' : 'User-defined state',
+            }));
+          if ('default'.startsWith(prefix)) {
+            stateItems.unshift({
+              label: 'default',
+              kind: CompletionItemKind.Keyword,
+              data: 'default',
+              detail: 'default state',
+            });
+          }
+          return stateItems;
         }
 
         const functionNameInfo = findFunctionName(params);
@@ -1529,6 +1564,39 @@ connection.onDefinition((params): LocationLink[] | null => {
         }
       ),
     ];
+  }
+
+  // Check for state names — clicking on `state name;` navigates to `state name {`
+  const lineText = document.getText().split('\n')[params.position.line] ?? '';
+  let wordStartCol = params.position.character;
+  while (wordStartCol > 0 && /[a-zA-Z0-9_]/.test(lineText[wordStartCol - 1])) {
+    wordStartCol--;
+  }
+  if (/\bstate\s+$/.test(lineText.slice(0, wordStartCol))) {
+    if (!allStates[params.textDocument.uri])
+      allStates[params.textDocument.uri] = scanDocumentForStates(
+        document.getText(),
+        params.textDocument.uri,
+        undefined,
+        getIncludePaths(params.textDocument.uri)
+      );
+    const stateDef = allStates[params.textDocument.uri][word];
+    if (stateDef) {
+      const targetUri = stateDef.uri || params.textDocument.uri;
+      return [
+        LocationLink.create(
+          targetUri,
+          {
+            start: { line: stateDef.line, character: 0 },
+            end: { line: stateDef.line, character: stateDef.column + word.length },
+          },
+          {
+            start: { line: stateDef.line, character: stateDef.column },
+            end: { line: stateDef.line, character: stateDef.column + word.length },
+          }
+        ),
+      ];
+    }
   }
 
   if (!allUserFunctions[params.textDocument.uri])
@@ -2828,7 +2896,7 @@ connection.languages.diagnostics.on(async (params) => {
   const includePaths = settings.includePaths ?? [];
 
   // Get errors from Tailslide parser
-  const tailslideDiagnostics = await parseLSL(document.getText(), document.uri, getBuiltinIdentifiersForUri(document.uri));
+  const tailslideDiagnostics = await parseLSL(document.getText(), document.uri, getBuiltinIdentifiersForUri(document.uri), includePaths);
   
   // Check for undeclared variables
   const undeclaredDiagnostics = findUndeclaredVariableUsages(document.getText(), document.uri, includePaths);

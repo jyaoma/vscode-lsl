@@ -7,6 +7,7 @@ suite('Preprocessor and #include tests', () => {
 	const preprocessorUri = vscode.Uri.file(path.resolve(__dirname, '../../testFixture', 'preprocessor.lsl'));
 	const debugUri = vscode.Uri.file(path.resolve(__dirname, '../../testFixture', 'debug.lsl'));
 	const lazyListUri = vscode.Uri.file(path.resolve(__dirname, '../../testFixture', 'lazy-list.lsl'));
+	const zTestUri = vscode.Uri.file(path.resolve(__dirname, '../../testFixture', 'zTest.lsl'));
 
 	test('Included functions and defines are recognized without undeclared variable errors', async () => {
 		await activate(preprocessorUri);
@@ -116,5 +117,37 @@ suite('Preprocessor and #include tests', () => {
 		);
 		assert.equal(switchE10020.length, 0,
 			`Expected no E10020 errors inside switch/case block, got: ${switchE10020.map(d => d.message).join('; ')}`);
+	});
+
+	test('Included states in zLib.lsl do not produce undeclared errors in zTest.lsl', async () => {
+		await activate(zTestUri);
+
+		// Wait for diagnostics to settle
+		await new Promise(resolve => setTimeout(resolve, 2000));
+
+		const diagnostics = vscode.languages.getDiagnostics(zTestUri);
+		assert.equal(
+			diagnostics.length,
+			0,
+			`Expected no diagnostics in zTest.lsl, got: ${diagnostics.map(d => `${d.code ?? ''}: ${d.message}`).join('; ')}`
+		);
+	});
+
+	test('Go to definition on included state resolves to the included file', async () => {
+		await activate(zTestUri);
+
+		// Line 11 (0-based 10): state dead;
+		const definitions = (await vscode.commands.executeCommand(
+			'vscode.executeDefinitionProvider',
+			zTestUri,
+			new vscode.Position(10, 19)
+		)) as (vscode.Location | vscode.LocationLink)[];
+
+		assert.ok(definitions && definitions.length > 0, 'Definition should be returned for included state dead');
+		const defUri = 'targetUri' in definitions[0] ? definitions[0].targetUri : (definitions[0] as vscode.Location).uri;
+		assert.ok(
+			defUri.fsPath.toLowerCase().endsWith('zlib.lsl'),
+			`Expected definition to point to zLib.lsl, got: ${defUri.fsPath}`
+		);
 	});
 });
